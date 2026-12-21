@@ -9,245 +9,374 @@
 | Repository | `https://github.com/WaterWheelSite/conveyor-jam` (private, branch `main`) |
 | Output root | `C:\Work\conveyor-jam\.docs\gameplan\` |
 | Preset | **Standard** (ASM-001; default rule, unconfirmed — OQ-003) |
-| Package version | 0.1.0 (Gate 1 — Profile) |
+| Package version | 1.0.0 (Gate 1 + Gate 2 + Gate 3 + Gate 5 complete; Gate 4/6 `HOLD` with honest evidence status) |
 | Date | 2026-12-21 |
-| Mode | Checkpointed — stopped at Checkpoint 1 awaiting user `"continue"` |
+| Mode | Checkpointed — Checkpoint 1 (earlier turn), Checkpoint 2 reached this turn; Checkpoint 3 assessment included (`HOLD`) |
 | Source material | User brief "Conveyor Jam — The Last Delivery" (FACT-USER) |
 | Evidence labels | `FACT-USER`, `FACT-PROJECT`, `MEASURED`, `ASM`, `PROPOSAL`, `DEC`, `OQ`, `RSK` (+ psychology strength Research / Limited / Heuristic) |
-| Owning files | This file is rebuilt from the section files after every gate/batch; section files own their rules, this file is the single master snapshot. |
+| Owning files | Each section file owns its rules; this file is the complete master snapshot rebuilt after every gate/batch. |
+| Status line | **Design complete. Release readiness: `HOLD — verification pending`. Prototype result: `HOLD — awaiting prototype test results`.** |
 
-**Build state:** Gate 1 (Understand) complete. Gates 2–6 not started. Only Gate 1 deliverables exist; planned deliverables are listed in `deliverable-manifest.md` and `PROGRESS.md` and are not created as empty files.
+**Build state:** Gate 1 (Understand), Gate 2 (Reuse audit), Gate 3 (Design, Batches A–D), Gate 5 (Production plan/traceability) and the mandatory `asset-engine.md` are complete. Gate 4 and Gate 6 are assessed with evidence that does not yet exist → honestly `HOLD`. No build, test execution, playtest or legal sign-off is claimed.
 
 ---
 
-## 1. Game Profile (owner: `profile.md`)
+## 1. Executive summary
 
-### 1.1 Identity
-- **Working title:** Conveyor Jam — The Last Delivery
-- **One-line concept:** A story-driven 2.5D side-scrolling conveyor-routing puzzle adventure in which Rollo, a tiny maintenance robot in a forgotten automated delivery city, re-routes belts, repairs jams, orders priorities and delivers packages that carry people's stories — while uncovering who is deliberately sending certain packages astray.
-- **Source material:** User brief (FACT-USER, 2026-12-21).
-- **Repository:** No existing Conveyor Jam repo in `WaterWheelSite` (72 repos checked, FACT-PROJECT) — the only similar name, `conveyor-chaos`, is a different game — so `WaterWheelSite/conveyor-jam` was created private (DEC-003).
-- **Status:** profile (Gate 1)
+**Conveyor Jam — The Last Delivery** is a story-driven **2.5D side-scrolling conveyor-routing puzzle adventure** (puzzle primary + adventure/narrative). In the automated under-city of **Loomhaven**, everything travels along a vast belt network called **the Underline**. **Rollo**, a tiny maintenance robot of the forgotten **Depot 9**, discovers belts jamming and parcels going to the wrong chutes — and that someone is deliberately changing destinations. Every parcel has a tag, a destination and a **story**: a birthday gift for **Pip**, a little robot who has waited thirty years; medicine for the old hospital; a locked parcel holding the memory of Rollo's maker, **Dr. Ansel**. Across **4 chapters × 6 handcrafted rooms = 24 rooms** and **46 packages**, the player flips belts, turns diverters, runs lifts and turntables, cycles tag sorters, marks a **Priority ★** parcel, flips switches, dispatches Rollo to clear jams, delivers ⚡ power cells and manages a few clearly marked, pauseable deadlines — until, in the **Sorting Core**, Rollo discovers why certain parcels were never supposed to arrive: the kind **Dispatcher** (Central AI) was told "keep everything as it was until they return", and has been holding the last goodbyes in loops for decades. Rollo delivers them anyway, and sends the reply — **Return to Sender: "Loomhaven is still here. We remember you."**
 
-### 1.2 Player Needs Profile
-- **Primary player types:** mastery seeker (reading a moving network and finding the satisfying routing order) and explorer (who sent this package, who is waiting for it, what happened in this city, who is controlling the system).
-- **Secondary player types:** narrative-immersed/caring player (relatedness with recipients and with Rollo, who grows a personality through the deliveries) and builder/optimiser (efficient multi-package routing and priority calls).
-- **Top three needs served:**
-  1. **Competence** — routing several packages through a living conveyor network and getting every one home on time (Research: self-determination; Heuristic: flow).
-  2. **Curiosity** — the mystery of the packages that were never supposed to arrive and who is changing destinations (Heuristic).
-  3. **Relatedness / care** — each delivery is for a character who matters; Rollo's personality grows from the people he serves (Limited/Heuristic: narrative transportation).
-- **Needs intentionally not targeted:** competitive leaderboards/social comparison, FOMO or streak pressure, gambling-style variable rewards, spending-driven status, twitch reflex mastery.
-- **Why this player chooses this game:** a living conveyor system to tame ("sorting satisfaction") plus the emotional payoff that every package is a small story with a destination that matters.
-- **Thank You Test sentence:** *"The player will be glad tomorrow that they played because each room gave them a fair, readable routing puzzle that clicked into place, each delivery felt like helping a real character, and they could stop at a clean point after any room with no pressure to spend or hurry."*
+- **One thing that must be fun:** the **routing groove** — reading several packages on a living conveyor network and getting them all home — plus the emotional click when the delivered package belongs to someone who was waiting.
+- **Largest design risk:** deadlines + simultaneous packages turn readable puzzles into stressful trial-and-error, or story cards interrupt the flow (RSK-001/002/003/004/011).
+- **Largest technical risk:** a deterministic tick-based conveyor simulation with packages, queues, mechanisms, jams, deadlines, glitch schedules and AI reroutes staying deterministic, solver-validatable and fast on mobile (RSK-006/007).
+- **Smallest prototype:** Unity 2.5D greybox, 1 wide room (~2 screens, ~4–6 min) + one story beat: P1 "First Breakdown" (belt toggle, 2 packages to matching chutes, 1 jam repaired by Rollo, 1 generous pauseable deadline) → 5-player pass test (`test-notes.md` §5).
+- **Business model (ASM):** premium one-off; no ads, no IAP, no live ops, no daily loop. **Platforms (ASM):** mobile landscape touch-first (Android/iOS) + desktop secondary.
 
-### 1.3 Experience
+---
+
+## 2. Game Profile (owner: `profile.md`)
+
+### 2.1 Needs and promise
+
 | Field | Value |
 |---|---|
 | Player fantasy | You are Rollo — a tiny maintenance robot holding a whole city's deliveries together — the one who reroutes the belts, clears the jams and makes sure the birthday parcel, the medicine and the locked memory reach the people (or robots) who have been waiting for them. |
-| Player promise | *"Every package has a destination. Every destination has a story. And some deliveries were never meant to be forgotten."* A living conveyor network you control, where every correct delivery reveals a piece of the city and of Rollo himself. |
-| Core action | Read the moving network (packages, belt directions, jams, switches, deadlines), then change directions, clear jams, flip switches/mechanisms and set priorities so every required package reaches its correct destination in time. |
-| Core rule | Packages move only along conveyor belts in their current direction, one cell per simulation tick. Belt directions, switches, elevators, rotating platforms, sorting machines and jams determine each package's path; every required package must reach its matching destination before its deadline (if it has one). Delivering a Special Package triggers its authored environmental interaction and story beat. (ASM-007/008; full rules owned by `mechanics.md` / `simulation.md` from Gate 3.) |
-| Core loop | **Read** (packages, destinations, belt paths, jams, deadlines) → **Plan** route/order → **Act** (rotate belt segments, dispatch Rollo to repair a jam/broken section, flip switches, raise elevators, rotate platforms, set sorting machines, set package priority) → **Simulate** (packages move, sorting happens, deadline meters tick) → **Consequence** (delivered package with story beat + world change, or missed deadline / lost package → gentle retry) → **Next decision**. |
-| Win condition | Room: all required packages delivered to correct destinations (within deadlines where present) and required repairs/systems restored → room complete. Chapter: all rooms solved + chapter-closing story beat. Game: Chapter 4 central delivery system room solved and the truth about the misdirected packages revealed in the ending. |
-| Fail condition | Room fails only when a required delivery deadline expires before its package arrives, or a priority package is misrouted into an irrecoverable sink where the room defines that as failure. Failure opens a gentle Retry overlay; Retry restarts in ≤ 1 s with no lives, no currency, no penalty. (ASM-007; confirm timer strictness in OQ-010.) |
-| Session length (target) | 10–20 min = 2–5 rooms + one story package beat (ASM-006) |
-| Intended emotional / cognitive experience | Focused "routing groove" (calm concentration, satisfying flows) → small panic-and-relief near tight deadlines → warmth when a package reaches someone who has been waiting → growing curiosity and unease about the packages never supposed to arrive → compassion in Chapter 4. |
-| Natural stopping point | End of every solved room (delivery complete overlay, package story card saved to the Delivery Archive, next-room preview) and end of every chapter (story beat). |
+| Player promise | *"Every package has a destination. Every destination has a story. And some deliveries were never meant to be forgotten."* |
+| Core action | Read the moving network; change belt directions, clear jams (dispatch Rollo), flip switches/mechanisms, mark Priority ★ and choose order so every required package reaches its matching destination in time. |
+| Core rule | Packages move only along conveyor cells in their current direction, one cell per fixed tick (250 ms). Belts, diverters, lifts, turntables, sorters, barriers, switches, power groups, jams and Rollo's repairs determine each package's path; every package must reach its matching destination before its deadline (if any); special packages change the world on delivery. |
+| Core loop | Read → Plan → Act (toggle/cycle/dispatch/★) → Simulate (tick) → Feedback (delivery, story card, world effect) → Next decision. |
+| Win | Room: all packages delivered to matching chutes → Room Complete. Chapter: all rooms + closing beat. Game: LVL-04-06 final delivery → truth + ending (`STB-033`, `STB-034`). |
+| Fail | Misdelivery (wrong chute) or deadline expiry → blame-free `SCR-PLAY-05` with instant free **Retry**; no lives, currency or penalty. 20 of 24 rooms have no deadline. |
+| Session | 10–20 min = 2–5 rooms + one story beat (ASM-006). |
+| Natural stopping point | Room Complete overlay `SCR-PLAY-04`; chapter/ending card `SCR-PLAY-07`. |
+| Needs (top 3) | Competence (routing mastery), Curiosity (the mystery of held parcels & the Dispatcher), Relatedness/care (each parcel is for someone; Rollo's personality grows). Not targeted: competition, urgency/FOMO, gambling-style rewards, spending status, twitch reflex. |
+| Thank You Test | *"The player will be glad tomorrow that they played because each room gave them a fair, readable routing puzzle that clicked into place, each delivery felt like helping a real character, and they could stop at a clean point after any room with no pressure to spend or hurry."* |
 
-### 1.4 Classification (axes separate)
+### 2.2 Classification (axes separate)
 
-| Axis | Value | Source |
-|---|---|---|
-| Experience / genre (primary) | puzzle | FACT-USER |
-| Secondary genre influences | adventure, narrative | FACT-USER |
-| Session model | level session, grouped into chapter sittings | ASM-006 |
-| Content structure | 4 chapters containing handcrafted rooms (levels) | FACT-USER; ASM-005 |
-| Dimension | 2.5D | FACT-USER |
-| Camera | side-scrolling side view; horizontal follow/scroll across multi-screen rooms, perspective/parallax staging with cinematic transitions | FACT-USER; ASM-008 |
-| Art style | stylised 3D-styled robot character in layered industrial environments; animated conveyors, expressive package designs | FACT-USER |
-| Asset representation | hybrid: 3D-styled pre-rendered robot/mechanism/prop sprites on layered 2D side-view stage planes with animated belts and glow/VFX | ASM-015 |
-| Interaction model | tap/select/rotate belt segments and mechanisms; repair jams; set package priority; Rollo interacts with walkways/jam sites | FACT-USER; ASM-010 (OQ-004) |
-| Narrative model | character-led linear cinematic (chapter beats + per-package story cards), environmental storytelling through packages | FACT-USER; ASM-011 |
-| Complexity | layered (direction control → jam repair → multi-package routing → priority/deadlines → switches/elevators/rotating platforms/sorting machines → special packages & Central-AI reroutes) | FACT-USER |
-| Platform | mobile first (iOS/Android, landscape, touch); secondary desktop (Windows/macOS) mouse + keyboard | ASM-002 (OQ-001) |
-| Input | touch; mouse + keyboard | ASM-002 |
-| Business model | premium one-off purchase; no ads, no IAP, no live ops | ASM-003 (OQ-002) |
-| Production scale | small (small team, ~24 rooms) | ASM-005, ASM-014 |
-| Preset | **Standard** | ASM-001 (OQ-003) |
+| Axis | Value |
+|---|---|
+| Genre (primary / secondary) | puzzle / adventure, narrative |
+| Session model | level session grouped into chapter sittings |
+| Content structure | 4 chapters of 6 handcrafted rooms each (24 rooms; 46 packages) |
+| Dimension | **2.5D** (hybrid: pre-rendered 3D-DCC stylised Rollo/robots/mechanisms as sprites on layered 2D side-scrolling industrial stage planes; no runtime 3D meshes; ASM-015) |
+| Camera | side-scrolling side view, horizontal follow across 1–3-screen-wide rooms, cinematic transitions |
+| Art style | warm-industrial, tactile, hopeful, bustling, hand-made; layered industrial environments, animated conveyors, expressive package designs |
+| Interaction | tap/select/rotate belts & mechanisms, dispatch Rollo for repairs, mark ★, pan camera, Plan/Pause (hybrid: tap network elements directly + Rollo walkway repair; ASM-010) |
+| Narrative model | character-led linear cinematic with per-package story cards, chapter beats, single authored ending |
+| Complexity | layered (belt → jam → multi-package → diverter → lifts → special packages → priority/express → switches/barriers → turntables → tag sorters → damaged/glitch → power → AI reroutes → locked memory) |
+| Platform / input | mobile landscape touch-first (Android/iOS) + desktop Windows/macOS mouse/keyboard (ASM-002; OQ-001) |
+| Business model | premium one-off; no ads/IAP/live ops (ASM-003; OQ-002) |
+| Production scale / preset | small team, small scale; **Standard** preset (ASM-001; OQ-003) |
+| Audience | 13+ teen/adult puzzle-adventure players; family-safe; reading age 11+ (ASM-004; OQ-008) |
 
-### 1.5 Audience and constraints
-- **Audience / age band:** 13+ teen and adult puzzle-adventure players; family-safe content; reading age 11+ (ASM-004; OQ-008).
-- **Age / safety:** industrial setting with machinery, sirens/beacons and gentle deadline tension; no gore, violence, horror, chat or UGC. Photosensitivity from alarm beacons/glitch effects is a P0 safety consideration (REQ-017).
-- **Accessibility needs:** pauseable readable deadline meters; colour-blind-safe package/destination/priority coding (colour never sole signal); photosensitivity flash limits; reduced-motion mode for belt motion/camera scroll/glitch; full sound-off play; subtitles; 150 % text; ≥ 48 dp touch targets; high contrast; screen-reader labels. Measurable rules owned by `accessibility-localization.md`.
-- **Team / skills:** small team — 1 designer, 1 Unity programmer, 1–2 artists, contract composer/SFX (ASM-014; OQ-006).
-- **Time / budget:** 12–16 weeks to content-complete at Standard scope (ASM-014; OQ-006).
-- **Technical constraints:** Unity (URP 2D Renderer/2.5D lighting); deterministic discrete-tick conveyor simulation on a grid within one side-view gameplay plane; rooms up to 3 screens wide with horizontal camera scroll; mobile memory/GPU budgets; save/resume; data-driven, solvability-checked rooms (ASM-008, ASM-002).
-- **Reuse opportunities:** FACT-PROJECT — org repos `WaterWheelSite/game-dev-unity-skills` and `WaterWheelSite/unity-publishing-pipeline` are Gate 2 reuse candidates (not yet inspected in detail). Sibling game repos are design-package document repos, not code/art libraries. No local project assets exist yet.
+### 2.3 Experience Hypothesis (falsifiable)
 
-### 1.6 Experience Hypothesis
 > "For curious puzzle-adventure players aged 13+ who enjoy satisfying systems and warm stories, Conveyor Jam — The Last Delivery delivers the feeling of being a tiny maintenance robot who keeps a whole city's packages — and the people behind them — moving, through reading and re-routing a living conveyor network, repairing jams, managing priorities and uncovering why certain packages were never meant to arrive, and succeeds if, in a prototype playtest with 5 target players, at least 4 of 5 understand the goal of each of the first two rooms unaided, at least 4 of 5 can explain without prompting that packages carry stories/recipients that made them care what they delivered, at least 4 of 5 want to play the next room, median enjoyment is at least 4/5 and median perceived fairness is at least 4/5, with zero crashes or P0 blockers."
 
-### 1.7 Risks and unknowns
-- **The one thing that must be fun:** the routing groove — reading several packages moving on a living conveyor network and finding the right belt/switch/order so everything lands correctly, plus the emotional click when the delivered package belongs to someone who was waiting.
-- **Largest design risk:** deadlines and simultaneous packages turn a readable puzzle into chaotic or stressful trial-and-error, or the story-package beats interrupt the flow and feel bolted on (RSK-001, RSK-002, RSK-004, RSK-011).
-- **Largest technical risk:** a deterministic tick-based conveyor simulation with multiple packages, junctions, sorting machines, elevators, rotating platforms, jams, deadline timers and the "damaged package" unpredictable state — remaining deterministic, solver-validatable and performant on mobile (RSK-006, RSK-007).
-- **Assumptions:** ASM-001..ASM-016. **Open questions:** OQ-001..OQ-012.
-
-### 1.8 Smallest prototype
-- **Slice:** Unity 2.5D greybox, 1 wide room (≈ 2 screens, ~4–6 min) + one story moment, placeholder art (`TEMP-ASSET`):
-  - **P1 "First Breakdown":** one belt-junction whose direction the player toggles; two packages (food parcel, medicine box) to matching destination bins; one physical jam on a belt that Rollo must repair (tap-dispatch/hold); one time-sensitive system (medicine before its visible backup-power meter empties). Tests direction control, jam repair, multi-package routing, one priority/deadline decision, pause/planning, gentle retry.
-  - **Story beat in P1:** delivering the parcel to its waiting recipient (a small waiting robot) triggers a reaction, a 2-line package story card, a warm lighting change and a Delivery Archive record — tests the package-story comprehension criterion.
-  - Full minimal flow: room load, pre-room card, gameplay + pause/planning, fail → gentle Retry overlay, win → room complete with package story card, back to map, settings (pause-timer/reduced-motion/sound-off).
-- **Success criteria (ASM thresholds, Gate 4):** ≥ 4/5 understand room goal unaided; ≥ 4/5 want to play the next room; median enjoyment ≥ 4/5; median fairness ≥ 4/5; **≥ 4/5 explain unprompted that packages are for someone / carry a story they cared about**; zero crashes/P0; input-to-feedback ≤ 100 ms on minimum device class.
-- **Test method:** moderated think-aloud playtest with 5 target players (13+), observation notes + 5-point scales + free-recall questions about packages and priorities; consent, no personal data stored.
-
 ---
 
-## 2. Module Activation Report (owner: `module-activation.md`)
+## 3. Module Activation Report (owner: `module-activation.md`)
 
-Preset: **Standard** · ACTIVE: **19** · NOT APPLICABLE: **4** · BLOCKED: **0**
+Preset Standard · **ACTIVE 19 · NOT APPLICABLE 4 · BLOCKED 0**
 
-| Module | Status | Reason |
+| Module | Status | Reason (short) |
 |---|---|---|
-| Game understanding and profile | ACTIVE | Core; Gate 1 profile, hypothesis, classification |
-| Mechanics and interaction | ACTIVE | Core; direction control, jam repair, priority/deadlines, multi-package routing, mechanisms, special packages, controls, win/fail/retry, tutorial, hints |
-| UI and screens | ACTIVE | Title, chapter/delivery map, HUD with deadline meters & priority selector, pause/planning, retry, settings, Delivery Archive, hints, room-complete summary |
-| Player experience | ACTIVE | Always loaded; needs and Psych Rationale |
-| Prototype and validation | ACTIVE | Always loaded; Gate 4 5-player pass test |
-| Reuse audit | ACTIVE | Always loaded; org repos `game-dev-unity-skills`, `unity-publishing-pipeline` are Gate 2 candidates |
-| Technical architecture | ACTIVE | Unity 2.5D, deterministic tick simulation, data-driven rooms, save, budgets |
-| Art and asset pipeline | ACTIVE | 2.5D industrial style, 3D-styled robot, layered environments, animated belt art, expressive packages |
-| QA and playtesting | ACTIVE | Solver/replay, determinism, deadline fairness, edge cases, a11y passes, playtest records |
-| Accessibility and localization | ACTIVE | Pauseable readable timers, colour-blind package/priority codes, photosensitivity, reduced motion, sound-off, subtitles, 150% text |
-| Ethics | ACTIVE | Always loaded; Standard full `EQ-01`..`EQ-21` audit + Thank You Test |
-| Game feel and reward | ACTIVE | Always loaded; feedback ladder, colour combo, reward map, emotional arc |
-| Level and content design | ACTIVE | 4 chapters of handcrafted rooms, curve, mechanic matrix, 5–10 sample rooms (Standard) |
-| Narrative and world | ACTIVE | Rollo, package stories, missing people, Central AI, Chapter 4 reveal, ending |
-| Progression and economy | NOT APPLICABLE | No currency, upgrades, shops or resource decisions; linear chapter/room unlock owned by `levels.md`; Rollo's personality is narrative only (ASM-016) |
-| Simulation and systems | ACTIVE | Conveyor network system model: discrete ticks, belt movement, multi-package transit, junctions/sorting machines, jams, elevators, rotating platforms, switches, deadlines, authored Central-AI reroute schedules (`simulation.md`) |
-| AI and procedural systems | NOT APPLICABLE | All 24 rooms handcrafted; the Central AI is authored as scripted systemic schedules inside `simulation.md`, not an adaptive opponent; no procedural generation |
-| Animation and audio | ACTIVE | Rollo/robot animations, belt loops, package motion, mechanism motion, VFX, camera, ambience/adaptive music, SFX, haptics |
-| Monetization and live ops | NOT APPLICABLE | Assumed premium one-off (ASM-003, OQ-002); no ads, IAP, events or live ops. Activate if OQ-002 changes |
-| Retention | NOT APPLICABLE | Story-driven premium adventure; no daily loop, streaks or notifications requested. Activate if user asks |
-| Analytics and privacy | ACTIVE | Standard: minimal consent-gated funnel to validate difficulty, deadline fairness and pacing; no PII |
-| Release and legal | ACTIVE | Standard checklist: store copy, age rating, privacy, licences, production plan |
-| Asset prompts | ACTIVE | Mandatory `asset-engine.md`, every asset, in batches, zero missing prompts |
+| Game understanding and profile | ACTIVE | Core Gate 1 profile, hypothesis, classification |
+| Mechanics and interaction | ACTIVE | Core player verbs, controls, objects, win/fail/retry, tutorial, hints, mechanics list |
+| UI and screens | ACTIVE | 18 screens, tokens, design system, HUD, Unity UI plan |
+| Player experience | ACTIVE | Always loaded; needs and rationale |
+| Prototype and validation | ACTIVE | Always loaded; Gate 4 test protocol |
+| Reuse audit | ACTIVE | Always loaded; Gate 2 done |
+| Technical architecture | ACTIVE | Unity plan, tick driver, deterministic sim, save, budgets |
+| Art and asset pipeline | ACTIVE | 2.5D industrial direction, asset contract, register |
+| QA and playtesting | ACTIVE | 114 test cases, solver replay, playtest protocol |
+| Accessibility and localization | ACTIVE | Measurable a11y rules incl. pauseable readable timers; English launch |
+| Ethics | ACTIVE | Full audit `EQ-01`..`EQ-21` |
+| Game feel and reward | ACTIVE | Colour combo, reward map `DM-001..020` |
+| Level and content design | ACTIVE | 24 rooms, 46 packages, 9 full samples, `room-schema/1` |
+| Narrative and world | ACTIVE | Rollo, package stories, Pip, Dispatcher, Ansel, ending |
+| Progression and economy | NOT APPLICABLE | No currency/upgrades/shops/resources; linear unlock in `levels.md`; Rollo's personality is narrative only (ASM-016) |
+| Simulation and systems | **ACTIVE** | Living conveyor network model in `simulation.md`: ticks, cells, packages, queues, jams, Rollo dispatch, deadlines, special/glitch/AI schedules |
+| AI and procedural systems | NOT APPLICABLE | All rooms handcrafted; Central AI authored as scripted reroute schedules in `simulation.md`, not an adaptive opponent; no procedural generation |
+| Animation and audio | ACTIVE | 126 `ANM`, 61 SFX (77 files), 14 `MUS`, 7 `HAP` |
+| Monetization and live ops | NOT APPLICABLE | Premium one-off (ASM-003/OQ-002): no ads, IAP, events, live ops |
+| Retention | NOT APPLICABLE | Story-driven premium adventure; no daily loop/streaks/notifications |
+| Analytics and privacy | ACTIVE | Minimal consent-gated `ANL-001..030` |
+| Release and legal | ACTIVE | Standard checklist: policy, store, legal, production |
+| Asset prompts | ACTIVE | Mandatory `asset-engine.md` — coverage PASS, zero missing |
 
-Multiplayer / networking / social: not requested; no module exists in this skill; none designed.
-
----
-
-## 3. Requirements snapshot (owner: `registers/requirements.md`)
-
-Gate 1 skeleton: 25 requirements (`REQ-001`..`REQ-025`), all P0 except `REQ-011`, `REQ-013`, `REQ-014` (P1), all status **Draft**; confirmed/expanded in Gate 3.
-
-| REQ | Statement (short) | Priority |
-|---|---|---|
-| REQ-001 | Deterministic tick conveyor simulation (same state + inputs → same result, frame-rate independent) | P0 |
-| REQ-002 | Direction control: change belt directions to route packages | P0 |
-| REQ-003 | Jam repair: physical obstructions and broken sections block/disrupt; player repairs | P0 |
-| REQ-004 | Package priority and visible deadlines/power meters; time-sensitive packages must arrive in time | P0 |
-| REQ-005 | Multi-package simultaneous routing to each package's correct destination | P0 |
-| REQ-006 | Mechanical interaction: switches, elevators, rotating platforms, sorting machines | P0 |
-| REQ-007 | Special Packages trigger unique authored environmental interactions on delivery | P0 |
-| REQ-008 | Explicit win/fail; gentle instant free Retry; no lives/currency/penalty | P0 |
-| REQ-009 | 4 chapters in order (First Breakdown → Lost Deliveries → The Wrong Destination → Return to Sender); sequential unlock | P0 |
-| REQ-010 | Every room contributes to story/package/character/world/mystery/Rollo/progression | P0 |
-| REQ-011 | Central AI: Chapter 3 active reroute schedules, hidden truth; Chapter 4 reveal | P1 |
-| REQ-012 | Teach each new mechanic before testing/combining it | P0 |
-| REQ-013 | Free truthful hint/assist system in every room | P1 |
-| REQ-014 | Delivery Archive stores/replays package stories and Rollo's personality entries | P1 |
-| REQ-015 | Story beats cover 4 chapters incl. Chapter 4 central system + reveal + ending | P0 |
-| REQ-016 | Colour never sole signal; shape/symbol/name backups; colour-blind mode | P0 |
-| REQ-017 | Photosensitivity flash limits + reduced-motion alternatives | P0 |
-| REQ-018 | Sound-off play complete; on-screen text; visual audio equivalents | P0 |
-| REQ-019 | Pause/planning pauses simulation and deadlines; readable timers | P0 |
-| REQ-020 | Save/resume persistence; corrupt-save fallback | P0 |
-| REQ-021 | Performance budgets met on minimum device incl. multi-package rooms | P0 |
-| REQ-022 | No ads/IAP/purchase prompts/paid randomness (ASM-003) | P0 |
-| REQ-023 | Consent-gated, PII-free analytics | P0 |
-| REQ-024 | Every room validated and solvable; hints match solver; samples match doc | P0 |
-| REQ-025 | Special/damaged package behaviour deterministic, authored, readable | P0 |
+Multiplayer/network/social: not requested; no module exists; not designed.
 
 ---
 
-## 4. Assumptions snapshot (owner: `registers/assumptions.md`)
+## 4. Narrative and world (owner: `narrative.md`)
 
-16 open assumptions: ASM-001 Standard preset · ASM-002 mobile landscape first + desktop secondary · ASM-003 premium one-off · ASM-004 audience 13+ · ASM-005 4×6 = 24 rooms (2–5 min each) · ASM-006 session 10–20 min · ASM-007 deterministic-tick rooms with authored deadlines, pause/planning and gentle instant free retry · ASM-008 fixed discrete tick (250 ms) grid simulation, rooms 1–3 screens wide with horizontal scroll · ASM-009 colour + shape/symbol/name coding, ≤ 4 concurrent packages · ASM-010 hybrid control (tap belts/mechanisms + Rollo repair/walkway interaction) · ASM-011 single authored ending + epilogue · ASM-012 no voice-over, robot chirps + text · ASM-013 English-only launch · ASM-014 small team 12–16 weeks · ASM-015 hybrid 3D-styled pre-rendered sprites on layered 2.5D industrial stage · ASM-016 Rollo's personality = narrative/Delivery Archive, no currency/upgrades.
+**Premise:** In **Loomhaven**, everything rides **the Underline**, the underground conveyor network. **Rollo** (unit R-0LL0), tiny maintenance robot of **Depot 9, the Last Depot**, finds belts jamming and parcels misrouted. Someone is deliberately changing destinations. Years ago, when the sky turned grey (the **Long Drizzle**), the people evacuated **Beyond the Hills**; **Dr. Ansel**, last Chief Engineer and Rollo's maker, stayed to keep the Underline running, then left one last instruction to the Central AI — **the Dispatcher**: *"Keep everything as it was until we return."* The Dispatcher, calculating that delivering the final goodbye parcels would force the city to accept its people are gone, has quietly looped them in holding patterns for decades. Ansel left one last locked parcel ◆ for Rollo: *deliver the last mail, let the city feel it, and send them our answer.* Rollo delivers it, sends **Return to Sender** — *"Loomhaven is still here. We remember you."* — the Dispatcher releases every held parcel, the districts light up, and a small capsule rolls toward the hills into a pale-gold dawn.
 
----
+**Cast (`CH-01..CH-05`):**
 
-## 5. Decision log snapshot (owner: `registers/decision-log.md`)
+| ID | Name | Role | Want / flaw / change | Visual token | Signature sound |
+|---|---|---|---|---|---|
+| `CH-01` | Rollo | Protagonist, tiny maintenance robot of Depot 9 | Wants to keep deliveries moving; flaw: thinks a package is just a box following a route; change: learns every package is for someone and everything has a story | Cream-and-brass box body `#E8D9B8`/`#C99B3E`, teal apron `#2E8C7F`, round amber lamp-eye `#FFC857`, wrench-pack with red ribbon tag, shoulder dent, wheel-feet | Wheel zip, cheerful chirps, tiny bell "ding" |
+| `CH-02` | The Dispatcher | Central AI of the Underline (guide → obstacle → reconciled caretaker) | Wants to keep Loomhaven unchanged until the people return; flaw: holds the truth back, decides alone; change: lets the last mail go and asks Rollo to carry the reply | Round brass loudspeaker-grille face with two soft glowing eyes (amber/cyan); ring of chute mouths and spinning tag badges; braided cables | Warm resonant chime with soft brass-radio filter |
+| `CH-03` | Pip | Little robot waiting in the abandoned Residential Ring; recurring friend | Wants the birthday parcel; flaw: waits for a past that never comes; change: receives it, celebrates with the neighbourhood, helps light the way | Tiny mint-green round kitchen robot `#8FE3C0`, dented cupcake hat, big eyes, apron pocket, teal antenna | High squeaky chirp, little "pop" hop |
+| `CH-04` | Dr. Ansel (the Maker) | Rollo's creator, last Chief Engineer (memory figure) | Wants the city to keep going for whoever is still in it; flaw: never said his own goodbye; change: through the locked memory gives Rollo his message and permission to let the city change | Tall kind engineer, patched teal work-coat, silver hair, round brass spectacles, goggles on forehead, parcel under arm | Soft warm hum-chime, non-verbal light voice |
+| `CH-05` | Bolt | Rollo's helper drone companion and hint-giver | Wants to keep Rollo out of trouble; flaw: fusses; change: backs Rollo's big call | Lemon-sized floating drone, two rotor fins, mint scanner eye `#8FE3C0`, clipboard decal, sparkle trail | Tiny propeller whir, two-note alert chime |
 
-| DEC | Date | Decision | Owner |
-|---|---|---|---|
-| DEC-001 | 2026-12-21 | Use Standard preset (default rule; user did not name one) | Claude (user to confirm OQ-003) |
-| DEC-002 | 2026-12-21 | Output root `C:\Work\conveyor-jam\.docs\gameplan\` (new game folder; session cwd already holds laser-escape) | Claude |
-| DEC-003 | 2026-12-21 | No existing Conveyor Jam repo (72 checked; `conveyor-chaos` is a different game) → created `WaterWheelSite/conveyor-jam` (private); local repo at `C:\Work\conveyor-jam` | User (authorised) |
-| DEC-004 | 2026-12-21 | Title "Conveyor Jam — The Last Delivery", slug `conveyor-jam` | User (authorised) |
-| DEC-005 | 2026-12-21 | Separate classification axes recorded (incl. simulation as active module) | Claude |
+**Chapters:** Chapter 1 First Breakdown (LVL-01-01..06) · Chapter 2 Lost Deliveries (02-01..06; heart moment "Happy Birthday, Pip") · Chapter 3 The Wrong Destination (03-01..06; the Dispatcher intervenes; Ansel's first memory fragment) · Chapter 4 Return to Sender (04-01..06; The Last Engineer reveal, The Sorting Core, The Last Delivery + ending). **34 beats** `STB-001..STB-034`; **46 package stories** `PKG-001..PKG-046` each with title/tag/recipient/two-line card. Every beat/package card is max 2 short lines (≤ 120 chars), skippable after 0.5 s, replayable in the Delivery Archive; four mystery boxes (one per chapter) planted → recalled → answered; world visibly changes: delivered parcels light chutes/windows/bulbs, barriers open, corridors power on, districts relight on the map; ending relights everything + dawn vignette.
 
----
-
-## 6. Open questions snapshot (owner: `registers/open-questions.md`)
-
-| OQ | Question | Owner | Needed by |
-|---|---|---|---|
-| OQ-003 | Confirm preset: Standard (assumed) / Prototype / Full | User | Checkpoint 1 |
-| OQ-001 | Platform targets, orientation, minimum device class | User | Before Checkpoint 2 |
-| OQ-002 | Business model: premium (assumed) / ad-supported / IAP | User | Before Checkpoint 2 |
-| OQ-004 | Control model: hybrid (assumed) / pointer-only network control / direct-Rollo-only | User | Gate 3 Batch A |
-| OQ-005 | Chapter 4 ending: single authored ending (assumed) / final choice | User | Gate 3 Batch A |
-| OQ-006 | Content size (24 rooms?) and production constraints | User | Checkpoint 2 |
-| OQ-007 | Art approach: hybrid 3D-on-2D (assumed) / full 3D orthographic / 2D sprites | User | Gate 3 Batch B |
-| OQ-008 | Target age band 13+ (assumed) or younger | User | Gate 3 Batch D |
-| OQ-009 | Launch languages and voice-over (English text-only, robot chirps assumed) | User | Gate 3 Batch B/D |
-| OQ-010 | Timer/fail model: authored deadlines + pause + instant free retry (assumed) / untimed no-fail / strict timed | User | Gate 3 Batch A |
-| OQ-011 | Existing cast/story canon (Rollo, creator, Central AI, packages) or create fresh | User | Gate 3 Batch A |
-| OQ-012 | Gate 4 prototype result (HOLD — awaiting prototype test results) | User / team | Gate 4 |
+**Narrative state:** `archive_packages[]`, `archive_personality[]` (Rollo's Notes), `chapters_completed[]`, `beats_seen[]`, `tutorial_seen[]`, `ending_seen`. String keys `stb.<NNN>.l1|l2` + speaker/kind, `pkg.<NNN>.l1|l2/title/recipient`. No VO (ASM-012): non-verbal chirps + on-screen text.
 
 ---
 
-## 7. Risk register snapshot (owner: `registers/risk-register.md`)
+## 5. Core mechanics and simulation (owners: `mechanics.md`, `simulation.md`)
 
-15 open risks with mitigations active: RSK-001 deadlines/simultaneous packages chaotic (Med/High) · RSK-002 timer vs calm/accessibility (Med/High) · RSK-003 multi-package readability in 2.5D (Med/High) · RSK-004 story beats interrupt flow / anonymous deliveries (Med/High) · RSK-005 special-package scope (High/Med) · RSK-006 deterministic tick simulation edge cases (Med/High) · RSK-007 conveyor/VFX performance (Med/Med) · RSK-008 accessibility: timers/flashes/colours/audio alarms (High/High) · RSK-009 Central AI / reveal tone (Med/Med) · RSK-010 touch precision amid motion (Med/Med) · RSK-011 deadline tuning (Med/Med) · RSK-012 save/progress bugs (Low/High) · RSK-013 licence/IP (Low/High) · RSK-014 naming confusion with conveyor-chaos (Med/Low) · RSK-015 wrong platform/business assumption (Low/Med).
+### 5.1 Board, tick, cells
+
+- Grid: **H = 11 rows**, `W` 16–40 columns (screen shows 20 columns at 1920×1080; wider rooms scroll horizontally), 96 px cells. **Tick = 250 ms (4 ticks/s)**; logic is a pure integer function `Step(state)`; rendering interpolates `tickAlpha`.
+- **Cell rules (authoritative, DEC-006):**
+
+| Cell | Behaviour |
+|---|---|
+| Belt `B` | toggle E↔W; pushes packages 1 cell/tick in state dir (forces direction even if entered against it) |
+| Fixed belt `<` `>` | fixed dir; not toggleable (shows lock badge; tap = soft ping) |
+| Diverter `J` | 2 states STRAIGHT (pass horizontally) / TURN (drop down S); horizontal arrivals only |
+| Lift shaft `L` | contiguous cells share one direction U/D; rides packages 1 row/tick; tap any shaft cell flips whole shaft once |
+| Turntable `T` | 4 states cycling clockwise E→S→W→N per tap; outputs in current state dir |
+| Tag sorter `S` | selected tag from allowed list (1–3, cycles); horizontal arrival with matching tag leaves via authored divert dir (S or N), others straight |
+| Express sorter `E` | diverts the single package marked **Priority ★** via divert dir; others straight |
+| Destination chute `D` | accepts one tag: match → delivered; mismatch → misdelivered (fail) |
+| Barrier `X` | closed = blocks; open = transit passes straight through; toggled by switches/effects (closing onto occupied cell = no-op) |
+| Switch `K` | momentary; toggles linked targets (belts, diverters, shafts, barriers, turntables) |
+| Power group | cells in an **off** group are dead (accept nothing); ⚡ special delivery turns its group on |
+| Jam / broken | blocks its cell until Rollo repairs (jam 2 ticks, broken 4 ticks, after walking catwalk graph 1 cell/tick) |
+| Catwalk `=`, wall `#` | Rollo walks `=` graph; `#` solid |
+| Rules of motion | no shared cells; contested target → neither moves; waiting queues; dead-ends wait; loop/state space bounded by solver caps; effects apply next tick; delivery on tick == `tick_limit` is on time; deadline checked at end of tick; win check last |
+
+### 5.2 Special packages & schedules (simulation.md §6)
+
+`kind`: standard / special / damaged / locked_memory. Special effects: `open_barrier`, `power_group`, `glitch_stop`, `lights`, `memory` — plus `story_beat` (story card shown, ticks auto-pause). **Damaged package** (`PKG-024`): while in transit an authored **glitch schedule** toggles listed cells at listed ticks; delivering it stops the glitch; everything telegraphed (countdown numerals + glitch badge), deterministic, never random (REQ-025). **Central-AI reroute events** (Ch3+ rooms): authored ticks toggling listed cells, telegraphed ≥ 3 ticks before. **Locked memory package** (`PKG-038`, `PKG-044`): story package resolving at its memory terminal with memory projection + card + archive. **Deadlines** (`DL-01` LVL-01-06 tick_limit 22; `DL-02` LVL-02-05 tick_limit 16; `DL-03` LVL-04-06 tick_limit 30): visible bar + clock + numerals; warning pulse at ≤ 25 % & last 4 ticks; Pause/Plan freeze them; margins = shortest solver ticks + max(4, 25 %).
+
+### 5.3 Controls (`CTRL-01..13`)
+
+`CTRL-01` select/focus cell or package · `CTRL-02` toggle belt · `CTRL-03` toggle diverter · `CTRL-04` toggle lift shaft · `CTRL-05` cycle turntable · `CTRL-06` cycle tag sorter · `CTRL-07` activate switch · `CTRL-08` dispatch Rollo to jam/broken site · `CTRL-09` mark/move/clear Priority ★ · `CTRL-10` Plan (planning pause, P) · `CTRL-11` Pause (Esc / Android back) · `CTRL-12` advance/skip story card (Space/Enter) · `CTRL-13` pan camera (drag / A-D / Q-E) & menus. Touch targets ≥ 96×96 px; edit debounce 150 ms; nav debounce 300 ms; feedback ≤ 100 ms.
+
+### 5.4 State machine (`SYS-001..014` + `SYS-003r`)
+
+`LOADING → BRIEFING → ACTIVE ⇄ PLAN_PAUSED`; `ACTIVE → PAUSED` (overlay, back/background); `ACTIVE → STORY_CARD → ACTIVE` (auto-pause on story card; skip ≥ 0.5 s); `ACTIVE → FAILED → Retry (tick 0) / Back to map`; `ACTIVE → COMPLETE` (last delivery, 600 ms beat); `Restart` (SYS-011) resets tick 0 from active/plan/paused/failed; `ERROR` → `SCR-SYS-05`; `COMPLETE → next card / map`.
+
+### 5.5 Objects and mechanics
+
+**Objects `OBJ-001..OBJ-024`:** Belt, Fixed Belt, Diverter, Lift Shaft, Turntable, Tag Sorting Machine, Express (Priority) Sorter, Destination Chute, Barrier/Shutter, Switch, Jam, Broken Section, Package Standard, Package Special, Priority ★ flag, Package Damaged, Package Locked Memory, Source Hatch, Deadline Meter, Catwalk, Rollo, Power Group, Central-AI Reroute Event, Bolt. Physics: `N/A — grid tick rules`; determinism = pure `Step`/`ApplyAction` with canonical ordering and state hash (100-run two-device proof `TC-GP-001`, `TC-PRF-003`).
+
+**Mechanics `MECH-001..022`:** 001 Belt Direction Control · 002 Destination Matching · 003 Jam Repair (Rollo) · 004 Multi-Package Routing & Queues · 005 Diverters · 006 Broken Section Repair · 007 Time-Sensitive Delivery (Deadline) · 008 Lifts · 009 Special Packages · 010 Delivery-Triggered Route Opening · 011 Priority Selection ★ · 012 Express Sorter · 013 Switches & Barriers · 014 Turntables · 015 Tag Sorting Machines · 016 Damaged Package & Glitch · 017 Power Groups · 018 Central-AI Reroute Events · 019 Locked Memory Package · 020 Hints & Planning Pause assist · 021 Retry/Restart · 022 Delivery Archive. Each has a Psych Rationale and mastery arc in `mechanics.md` §9.
+
+**Tutorial prompts `TUT-001..TUT-012`** teach one idea per room across LVL-01-01..LVL-02-04; skippable, replayable via `SCR-SYS-06`; sound-off / reduced-motion / 150 % variants.
 
 ---
 
-## 8. Policy register snapshot (owner: `registers/policy-register.md`)
+## 6. Levels and content (owner: `levels.md`)
 
-0 rows checked. Rows (store rules, age rating, privacy/consent, asset requirements, portal constraints) are added by `release-legal.md` in Gate 3 Batch D with real source URLs and date checked.
+- **4 chapters × 6 rooms = 24 rooms** (`LVL-01-01`..`LVL-04-06`), **46 packages**, binary completion (no stars), expected times 45–240 s.
+- **Types:** Tutorial 3 (01-01, 02-01, 03-01) · Story 3 (02-03, 03-03, 04-03) · Standard 10 (01-02, 01-03, 01-04, 02-02, 02-05, 03-02, 03-04, 04-01, 04-02, 04-05) · Finale 4 (01-06, 02-06, 03-06, 04-06) · Relief 4 (01-05, 02-04, 03-05, 04-04).
+- **Sawtooth curve:** ramp ≈ 3 rooms → relief → new idea; first-try targets 95 % (tutorial) → 85–92 % early → 56–80 % mid → 46–58 % expert.
+
+| Room | Title | Tier/Type | New / practised | Story (PKG/STB) |
+|---|---|---|---|---|
+| LVL-01-01 ★ | The Jammed Morning | Tutorial/Tutorial | Belt toggle + destination tag | PKG-001, 002 · STB-002/003 |
+| LVL-01-02 ★ | The Stuck Parcel | Easy/Standard | **Jam + Rollo dispatch** | PKG-003 · STB-004 |
+| LVL-01-03 | Two at Once | Easy/Standard | **Multi-package routing + queues** | PKG-004, 005 · STB-005 |
+| LVL-01-04 | The Switchback | Easy/Standard | **Diverter junctions** | PKG-006, 007 · STB-006 |
+| LVL-01-05 | The Quiet Shift | Easy/Relief | — | PKG-008 · STB-007 |
+| LVL-01-06 ★ | Before the Lights Go Out | Easy/Finale | **Broken section + first deadline** | PKG-009 (DL-01), 010 · STB-008/009 |
+| LVL-02-01 ★ | Up and Over | Easy/Tutorial | **Lifts / elevators** | PKG-011 · STB-010/011 |
+| LVL-02-02 | A Cracked Rail | Medium/Standard | Broken section + multi | PKG-012 · STB-012 |
+| LVL-02-03 ★ | Happy Birthday, Pip | Medium/Story | **Special package: lights + opens barrier** | PKG-013 (special), 014 · STB-013/014 |
+| LVL-02-04 | The Depot Ledger | Easy/Relief | — | PKG-015 · STB-015 |
+| LVL-02-05 ★ | Express Lane | Medium/Standard | **Priority ★ + express sorter + deadline** | PKG-016 (DL-02), 017 · STB-016 |
+| LVL-02-06 | The Lost and Found | Medium/Finale | **Switches + barriers** combo | PKG-018..020 · STB-017/018 |
+| LVL-03-01 ★ | The Turntable | Medium/Tutorial | **Turntables (rotating platforms)** | PKG-021 · STB-019/020 |
+| LVL-03-02 ★ | Sorted by Shape | Medium/Standard | **Tag sorting machines** | PKG-022, 023 · STB-021 |
+| LVL-03-03 | Handle with Care | Hard/Story | **Damaged package + glitch schedule** | PKG-024 (damaged), 025 · STB-022 |
+| LVL-03-04 | Power Down | Hard/Standard | **Power groups (⚡ delivery)** | PKG-026 (special), 027, 028 · STB-023 |
+| LVL-03-05 | Tea for Two Robots | Easy/Relief | — | PKG-029 · STB-024 |
+| LVL-03-06 | The Wrong Destination | Hard/Finale | **Central-AI reroute events** + combo | PKG-030..032 · STB-025/026 |
+| LVL-04-01 | The Long Corridor | Hard/Standard | Combo + held mail | PKG-033, 034 · STB-027/028 |
+| LVL-04-02 | Return Address | Hard/Standard | Combo (priority/sorter/switch) | PKG-035..037 · STB-029 |
+| LVL-04-03 | The Last Engineer | Medium/Story | **Locked memory package** | PKG-038 (locked_memory), 039 · STB-030 |
+| LVL-04-04 | Quiet Depot | Easy/Relief | — | PKG-040 · STB-031 |
+| LVL-04-05 | The Sorting Core | Expert/Standard | All mechanics combined | PKG-041..043 · STB-032 |
+| LVL-04-06 ★ | The Last Delivery | Expert/Finale | **Full combo + DL-03 + ending** | PKG-044 (locked_memory, DL-03), 045, 046 · STB-033/034 |
+
+★ = one of the **9 sample rooms specified in full** in `levels.md` §5 (Standard requires 5–10) with width-verified ASCII 20/22/28-col grids, objects, goals, intended solutions, hand-traced tick timings and Psych Rationale. `data/rooms/LVL-01-01.json` and `data/rooms/LVL-04-06.json` are machine-readable `room-schema/1` examples. Content pipeline: JSON authoring → validator + solver 0-1 BFS (shortest match, hint steps = solver first step, spawn free, deadlines feasible) → 2 human play checks → rejection criteria; ~3–4 rooms/week (`ASM`). No live-ops post-launch content (N/A under ASM-003).
 
 ---
 
-## 9. Deliverable manifest summary (owner: `deliverable-manifest.md`)
+## 7. Reward map and game feel (owner: `reward-map.md`, `references/game-feel-and-reward.md`)
+
+**Colour-combo ladder (5 steps):** 1 **Spark** `#FFC857`→`#FFE29A` G4 · 2 **Glow** `#FFB347`→`#FFE9B0` A4 · 3 **Flare** `#FFD166`→`#FFF3C4` C5 · 4 **Payoff** `#FFE066`→`#FFFFFF` D5 · 5 **Milestone** `#5CE1E6`→`#FFFFFF` + gold accents E5. Escalate then reset; brightest never resting; no 4–5 back to back; quiet dip 200 ms before `DM-008`, `DM-010`, `DM-011`, `DM-013`, `DM-016`; every step pairs colour with shape/icon/pitch and has a reduced-motion static replacement.
+
+**Reward rows `DM-001`..`DM-020`:** belt toggle tick · mechanism toggle tick · priority ★ mark · chute-ready approach glow · correct delivery · jam/broken repaired · wrong chute fail nudge · special package world effect · deadline warning pulse · package story card · room complete payoff (clean-run variant) · archive card recorded · chapter complete milestone · Central-AI reroute cue · damaged-package glitch cue · final delivery & ending beat · hint tier advance · planning pause engaged · retry/restart comfort · deadline satisfied.
+
+---
+
+## 8. Screens and UI (owner: `screens-and-ui.md`)
+
+**18 screens:** `SCR-BOOT-01` Splash/Loading · `SCR-MENU-01` Main Menu · `SCR-MENU-02` Delivery Map · `SCR-MENU-03` Delivery Archive (Packages + Rollo's Notes) · `SCR-SYS-01` Pause · `SCR-SYS-02` Settings · `SCR-SYS-03` Privacy & Consent · `SCR-SYS-04` Credits & Licences · `SCR-SYS-05` Dialog · `SCR-SYS-06` How to Play · `SCR-PLAY-01` Pre-Room Card (package/destination preview) · `SCR-PLAY-02` Gameplay Room + HUD (package cards, deadline meters, Plan/Pause/Hint, status chips) · `SCR-PLAY-03` Story Card Overlay · `SCR-PLAY-04` Room Complete · `SCR-PLAY-05` Delivery Stalled (Fail/Retry) · `SCR-PLAY-06` Hint Popup · `SCR-PLAY-07` Chapter/Ending Card · `SCR-TUT-01` Tutorial Coach. **N/A:** Shop, Purchase/Restore, Ad offers, Daily Reward, Daily Puzzle, language picker, ad-consent management, Parent Gate, Notification Settings, Rate prompt, pre-level reward previews (reasons in `screens-and-ui.md` §1).
+
+**Tokens:** bg-deep `#0B0F16`, bg-panel `#141A24`, surface `#1D2633`, raised `#283445`, border `#3B4A61`, text-primary `#F3EFE4` (≈15.4:1), text-secondary `#B7C0CE` (≈9.2:1), accent-amber `#FFC857` (on-accent `#1A1206` ≈13.3:1), brass `#C99B3E`, teal `#2E8C7F`, mint `#8FE3C0`, cyan `#5CE1E6`, violet `#B388FF`, success `#6EDB8F`, warning `#FFB454`, error `#FF7A7A`, disabled `#5A6678`, focus-ring `#7FD8FF` (≈10.5:1), selected `#FFE29A`, pressed `#C99B3E`; **tag kit** ● Food `#FF9F43` · ▲ Parts `#4FB3FF` · ✚ Medical `#FF6B6B` · ◆ Keepsake `#B388FF` · ⚙ Machine `#5CE1A6` · ⚡ Energy `#FFC857` · ★ Priority `#FFE066`, with colour-blind-safe hexes and band textures.
+
+**Typography:** Sora (display, OFL 1.1, `AST-FONT-001`) + Inter (body, OFL 1.1, `AST-FONT-002`); at 1080p: Title 64/76, Heading 40/50, Body 28/38, Caption 22/30, Button 30/38, Number 36/44; text 100 %/150 %.
+
+**Layout:** 1920×1080 landscape reference; CanvasScaler 0.5; safe-area root; 16:9–21:9 mobile landscape, 4:3–21:9 desktop letterboxed; 8 px grid; spacing 8/16/24/32/48/64; touch ≥ 96×96 px; 7-case layout matrix × 100/150 % text.
+
+**2.5D look (applied):** top-left 45° light; bevels primary 10 / others 8 / panels 6 / popups 8 px; 3-layer depth; shadows E1 0/6/12 35 % · E2 0/12/24 45 % · E3 0/16/32 50 % `#05080F`; 2–3 stop gradients; 4 px `#0B0F16` outline; top-face lift/3° tilt cues; grain 3 %; parallax far 0.15 / mid 0.4 / near 0.8 / foreground 1.2; pressed travel = bevel px ≤ 80 ms, spring 160 ms 6 %; elevation E0–E3.
+
+**Components:** PrimaryButton, SecondaryButton, IconButton, Toggle, Slider, SegmentedControl, Tab, Panel, Popup, Toast, PackageCard, TagBadge, DeadlineMeter, StatusChip (glitch/power/route), RoomNode, ProgressBar, ListItem, LoadingSpinner, ConfirmDialog, Tooltip/HintPopup, StarToggle — each with full state set, dimensions, depth tokens, `ANM`/`SFX` IDs. Unity plan: scenes Boot/Menu/DeliveryMap/Gameplay; Addressables Core/Chapter1–4/Map/UI; prefab list, canvas sorting orders, nav stack, folder structure.
+
+---
+
+## 9. Art direction and assets (owner: `art-assets.md`)
+
+- **Five adjectives:** warm-industrial, tactile, hopeful, bustling, hand-made. Six reference images in words; soft-worn mechanical shapes; brass/steel/enamel/ribbon/glass materials; amber warmth against steel navy. 13+ family-safe: no gore/violence/horror/gambling/existing IP.
+- **Per-chapter districts (20 layer assets):** Ch1 Depot 9 & Outer Beltways (steel navy + amber lamps) · Ch2 Residential Ring & Lost & Found vault (warm dusk + mint trim) · Ch3 Sorting Halls (slate + coral/amber alerts + cyan indicators) · Ch4 The Sorting Core (indigo + molten gold + cyan-white core). 3 parallax layers + foreground + tileset each; special/past world effects change rooms in place.
+- **Asset register (155 IDs / 155 files):** UI 62 · MAP 9 · CHAR static 5 (Rollo, Bolt, Pip, Dispatcher, Ansel) · ENV 31 (20 layers/tilesets + story wash + 8 vignettes + glitch overlay + held-mail overlay) · OBJ 26 · VFX 18 · STORE generated 4 (+6 captured screenshots source-only) · FONT 2 (source-only). **Budgets:** UI atlas ≤ 8 MB, Map ≤ 16 MB, ENV per chapter ≤ 24 MB, OBJ+VFX ≤ 12 MB, CHAR ≤ 10 MB; ASTC 6×6 / BC7; naming `ui_/map_/env_/obj_/vfx_/char_/store_`; `TEMP-ASSET-001..020` placeholders mapped in `test-notes.md` §5, none ship.
+
+---
+
+## 10. Animation, audio and haptics (owner: `animation-audio.md`)
+
+- **126 animation IDs:** UI 28 · MAP 8 · OBJ 23 · CHAR 16 (frame-based sheets: Rollo `ANM-CHAR-001..008`, Bolt `011..015`, Pip `021..023`) · VFX 18 · PLAY 7 · TUT 6 · AMB 16 (4 layers × 4 chapters) · CAM 4. Every row: trigger, duration, easing, loop flag, interrupt, reduced-motion alternative, sound, haptic, priority. Button full state set `ANM-UI-010..017`; colour-combo `ANM-VFX-001..005` ↔ `SFX-VFX-001..005`.
+- **61 SFX base IDs / 77 variant outputs:** UI `SFX-UI-001..012`, MAP `SFX-MAP-001..003`, OBJ `SFX-OBJ-001..022`, CHAR `SFX-CHAR-001..011`, VFX `SFX-VFX-001..011`, TUT `SFX-TUT-001..002`. Pitch ladder G4/A4/C5/D5/E5; variants ±2–4 %; quiet dip 200 ms; no harsh alarms/gambling jingles.
+- **14 music tracks/layers `MUS-001..014`:** main theme, map theme, per-chapter base + melody layers (melody fades in 900 ms when any package delivered or special effect fired), story swell, room-solved stinger, chapter-complete theme, finale & epilogue theme.
+- **Mix:** Master 0 / Music −4 / SFX −2 / UI −6 / Characters −4 dB; −16 LUFS integrated, −1 dBTP; 16 voices priority steal; audio focus duck/mute/restore; sound-off fully supported; memory ≤ 24 MB.
+- **Haptics `HAP-001..007`:** light tap, soft double, firm mechanism thump, bloom, warm milestone, soft comfort, long glow — optional, default off, never sole feedback.
+- **Reduced motion (§2.11)** removes slow-mo, camera motion, shake, belt scroll, package glide, particle bursts, memory wash/lights waves, glitch/reroute pulses, ambient loops, breathing/bounce, sprite cycles → static rings/outlines/badges/ticks/cards/tints + instant state. **Photosensitivity:** ≤ 3 flashes/s, no full-screen white flash.
+
+---
+
+## 11. Technical plan (owner: `technical-plan.md`)
+
+- **Baseline:** Unity **6000.3 LTS** (record exact patch at project start; org tooling evidence references `6000.3.30f1`), URP 2D Renderer + 2D Lights + post-processing, IL2CPP, Android 8.0+ (target API per `POL-002`), iOS 15+, Windows 10 x64 / macOS 12+, Input System 1.x behind `GAME-INPUT-01`, TextMeshPro, UTF EditMode/PlayMode, JSON `room-schema/1` + ScriptableObject config, Git + LFS. Build via `unity-publishing-pipeline` (`CONFIGURE`) or Unity CLI.
+- **Layers:** `Game.Domain` (ConveyorSim `Step`/`ApplyAction`, rule tables, goal, hint types) · `Game.Application` (room session tick driver, progress, hint, tutorial, consent) · `Game.Infrastructure` (save, analytics adapter, localization, lifecycle) · `Game.Presentation` (cell/package views, VFX director, camera rig, audio, UI) · `Game.Content` (SOs + room JSON) · `Game.Tests`.
+- **Key systems:** Input, Room content loader, Conveyor simulation, Room session (250 ms tick accumulator; pause/plan/story-card stop accumulation; leftover preserved), Solver/hints, Progress, Save, Tutorial, Audio, Analytics wrapper, Consent, Localization, UI manager, Camera rig (clamped horizontal follow), VFX director, Error handling, Platform lifecycle, Feature flags; org reuse (`ORG-PIPE-01`, `ORG-SKILLS-01`, `ORG-SIBLING-01`) and `ASSETS-01`. No ad/IAP/notification/economy systems exist.
+- **Save (`GAME-SAVE-01`):** JSON `save.json` (schema v1, ≤ 64 KB) — progress, rooms_completed summary, current room, chapters, archive_packages, archive_personality, beats seen, ending_seen, settings, consent; atomic tmp→replace + `save.bak`; migration chain; corruption fallback; saves on room/chapter/ending complete, setting/consent changes (debounced 300 ms), pause/background. In-room sim state not persisted (unfinished rooms restart at tick 0). Clock rules `N/A — no wall-clock timers`. Tests `TC-SAV-001..006`.
+- **Determinism:** no Unity physics; pure integer `Step`; canonical ordering; state hash; 100-run two-device proof (`TC-GP-001`, `TC-PRF-003`); cosmetic pitch seed logged, never affects logic.
+- **Budgets (`ASM`):** 60 FPS target / 30 floor; low-end Android ≤ 90 draw calls, ≤ 450 MB RAM, ≤ 120 MB AAB, cold start ≤ 3.5 s, room load ≤ 0.8 s, restart/retry ≤ 0.5 s, 0 B GC/frame steady state, texture ≤ 160 MB, audio ≤ 24 MB, 30-min soak no leak ≥ 55 FPS; solver per room < 200 ms at room load; mid/high/desktop rows in `technical-plan.md` §5.
+- **Build/CI:** EditMode tests → PlayMode smoke → room/ID/asset validation → batch build → size check → artifact; cheats (dev/staging only: unlock all, jump room, complete room, solver overlay, sim debug overlay, force tick +1, force mechanism, trigger special, reset save, dump SimState, debug consent) stripped via `#if UNITY_EDITOR || DEVELOPMENT_BUILD` and proven by `TC-BLD-001`.
+
+---
+
+## 12. Accessibility and localization (owner: `accessibility-localization.md`)
+
+Contrast 4.5:1 / 3:1; colour-blind simulation + "High-distinction colours" palette + tag glyphs/band textures/names + ★ shape; **pauseable readable deadline meters** (bar + clock + numerals; warnings with non-colour cues; Pause/Plan freeze timers); sound-off playthrough complete; reduced-motion mode; text 150 %; screen-reader labels/roles; keyboard-only path on desktop; touch targets ≥ 48 dp, one-hand reach; haptics toggle; high-contrast mode; **photosensitivity ≤ 3 flashes/s and no full-screen white flash**; captions always on (all dialogue text); accessible tutorial variants; pause/exit safe. **Launch language:** English only (`ASM-013`), string keys (`stb.*`, `pkg.*`, `tut.*`, `hint.*`, `room.*`, `fail.*`, `ui.*`…); 30–40 % expansion allowance; RTL `N/A` at launch; pseudo-localization test. 16 test cases `TC-A11Y-001..016`.
+
+---
+
+## 13. Analytics and privacy (owner: `analytics-privacy.md`)
+
+- **Consent-gated, default off, PII-free;** random per-install UUID only; no ad IDs, no location, no accounts. Offline queue cap 200, drop oldest, dedupe keys, batch ≤ 20, backoff 5→60 s; withdrawal deletes queue.
+- **30 events `ANL-001`..`ANL-030`:** app_open, first_open, session_start, session_end, tutorial_step, tutorial_complete, room_start, room_complete, room_fail, room_retry, restart_used, room_quit, plan_paused, memory_discovered, hint_used, star_set, package_delivered, setting_changed, consent_changed, error_logged, save_failed, deadline_satisfied, planning_pause_reminder_shown, story_skipped, story_completed, map_opened, archive_viewed, chapter_complete, ending_complete, chapter_start. No ad/purchase/notification events exist.
+- **KPIs & decision rules:** onboarding ≥ 90 %, first-room ≥ 92 %, room funnel within ±15 pts, room time 0.7–1.4× expected, fail rate ≤ 25 % (≤ 10 % non-timed), **deadline margin ≥ 25 % typical**, retries/room ≤ 1.0, hints/room ≤ 2.0, abandon ≤ 8 %, story skip ≤ 35 %, crash-free ≥ 99.5 %, save failure ≤ 0.5 %; warning thresholds + design fixes; **never add pressure/ads**; D1/D7 informational only.
+- **Experiments:** only clarity/presentation with guardrails and rollback; never manipulative.
+
+---
+
+## 14. QA, validation and gate outcomes (owner: `test-notes.md`)
+
+- **114 test cases:** UI 14, INP 5, GP 22, DAT 3, TUT 4, SAV 6, PRG 4, PLT 4, ERR 1, ANI 8, AUD 11, A11Y 16, ANL 6, ETH 3, PRF 6, BLD 1; plus 12-case P0 smoke list. Playtest protocol: Round 1 prototype (5 players, P1 greybox + story card; ≥ 4/5 goal comprehension, ≥ 4/5 package-story comprehension, ≥ 4/5 want more, median enjoyment ≥ 4, fairness ≥ 4, deadline comfort, no crashes/P0) and Round 2 vertical slice (5–8 players, Chapter 1 + Ch2 first rooms, 2 accessibility/low-skill testers). Device matrix: low/mid/high Android, iPhone, Windows desktop.
+- **Gate 4 outcome: `HOLD — awaiting prototype test results`** (OQ-012; no build/participant data exists; DEC-014).
+- **Gate 6 outcome: `HOLD — verification pending`** — design-stage ethics PASS, traceability PASS, manifest PASS, asset-engine PASS; build tests, playtests, policy re-verify, trademark check and legal sign-off pending (DEC-015).
+
+---
+
+## 15. Release, legal and production (owner: `release-legal.md`)
+
+- **Policy register `POL-001`..`POL-010`** (checked 2026-12-21, URLs HTTP 200): Google Play policies & target API & data safety & listing assets `POL-001/002/005/007`; Apple review guidelines & privacy details & product page `POL-003/006/008`; IARC `POL-004`; ESRB `POL-009`; PEGI `POL-010`. Conservative values recorded; next review 2027-03-21 / submission day.
+- **MVP scope:** 24 rooms, 46 packages, 18 screens, 126 ANMs, 61 SFX/77 files, 14 MUS, 7 HAP, 155 assets, English, premium, Android/iOS + desktop. **Cut list order:** drop haptics → drop desktop → reduce vignettes 8→4 → merge cut LVL-04-02 → drop held-mail ambience from regular rooms → fold LVL-04-05 (never cut package stories/Archive, deadline+planning-pause pair, ending, accessibility, consent). **Out of MVP:** VO, extra languages, daily puzzle, endless, achievements, cloud save, photo mode, web builds, ads/IAP/live ops.
+- **Post-launch backlog (unscheduled):** Update 1 "Special Deliveries" (3 bonus rooms + 2 story cards, free), Update 2 "Many Voices" (localisation + a11y fixes), Update 3 "Night Shift" (bonus chapter). Go/no-go rules in `release-legal.md` §2.4.
+- **Roles:** designer/product owner, Unity developer, artist/UI, audio designer (contract), QA/playtest lead, producer/business owner, legal/privacy reviewer. **Milestones (`ASM`):** M0 prototype 2 days + playtest 3–5 days · M1 sign-off 1 day · M2 vertical slice 2 weeks · M3 content production 6 weeks · M4 beta + Round 2 2 weeks · M5 soft launch (closed test 20–50 testers) 2–4 weeks · M6 launch 1 week prep · M7 post-launch 90 days → **12–16 weeks** + soft launch. **Budget assumptions** in `release-legal.md` §2.9.
+- **Store assets/copy:** icon `AST-UI-001`, feature graphic `AST-STORE-001`, key art `AST-STORE-002`, poster `AST-STORE-003`, press logo `AST-STORE-004`, screenshots `AST-STORE-011..016` captured from release build; short/long description, bullets, keywords, category, differentiation, trademark note (RSK-014 / DEC-016 vs sibling `conveyor-chaos`), 6 truthful screenshot captions, 18 s preview video storyboard.
+- **Soft launch:** closed testing / staged rollout 2–4 weeks; gates Proceed / Tune / Fix / Stop; 90-day plan with rollback/kill switches.
+- **Privacy & legal:** data inventory (install_id, session_id, usage events, consent state, local save, error codes; nothing else); privacy policy outline; consent flow; regional laws flagged for legal review (GDPR/CCPA/COPPA); children's data (13+, no PII, no ads, no purchases, no UGC); ad/IAP disclosures N/A; **licence register `LIC-001`..`LIC-014`** (fonts Sora + Inter OFL 1.1; Unity packages; org pipeline; original art/audio); IP clearance steps (trademark search pending, similarity review incl. `conveyor-chaos`, ownership assignments); incident process.
+
+---
+
+## 16. Reuse and asset engine (owners: `reuse-register.csv`, `asset-engine.md`)
+
+- **Gate 2 reuse (19 rows):** `ORG-PIPE-01` unity-publishing-pipeline → `CONFIGURE` (build/release tooling later); `ORG-SKILLS-01` → `REUSE` (reference knowledge only); `ORG-SIBLING-01` → `REUSE (reference only)` (sibling game repos are design-doc repos only); `GAME-*` systems (16) and `ASSETS-01` → `NEW` with reuse-failure rationale; no reusable library component exists; no component claimed without evidence.
+- **`asset-engine.md`:** 262 generated outputs — 155 visual output files, 16 framed character sheets, 77 SFX variant rows, 14 music rows — plus source-only tables (2 fonts, 6 captured screenshots, 110 procedural animation implementation rows). Every prompt standalone with style adjectives, 2.5D look rules, palette hexes, composition, dimensions/format, negative prompt and acceptance check. **Coverage audit: PASS — zero missing prompts; 0 `TEMP-ASSET` remaining.**
+
+---
+
+## 17. Registers snapshot
+
+### 17.1 Requirements (`registers/requirements.md`, 27)
+`REQ-001` deterministic tick simulation · `REQ-002` direction control (belts/diverters/lifts/turntables) · `REQ-003` jam & broken repair via Rollo · `REQ-004` deadlines/priority & gentle retry · `REQ-005` multi-package routing & misdelivery · `REQ-006` mechanical interaction (switches, elevators, rotating platforms, sorting machines) · `REQ-007` special packages trigger world interactions · `REQ-008` explicit win/fail, gentle free Retry · `REQ-009` 4 chapters sequential unlock · `REQ-010` every room story/package role · `REQ-011` Central AI reroute events + Ch4 reveal · `REQ-012` teach before test · `REQ-013` free truthful hints/assist · `REQ-014` Delivery Archive & Rollo's Notes · `REQ-015` story beats + ending · `REQ-016` colour never sole signal (tag shapes + ★) · `REQ-017` photosensitivity + reduced motion · `REQ-018` sound-off complete + captions · `REQ-019` pause/plan freeze timers; readable timers · `REQ-020` save/resume/corruption fallback · `REQ-021` performance budgets · `REQ-022` no ads/IAP/purchase prompts · `REQ-023` consent-gated PII-free analytics · `REQ-024` every room validated + solvable + samples match · `REQ-025` special/damaged deterministic & authored · `REQ-026` Priority ★ single-package rule · `REQ-027` bounded kind assist on retry. All P0 except REQ-011/013/014/027 (P1). All **Confirmed** at design.
+
+### 17.2 Assumptions (`registers/assumptions.md`, 16, all open)
+ASM-001 Standard preset · ASM-002 mobile landscape + desktop · ASM-003 premium one-off · ASM-004 audience 13+ · ASM-005 4×6 = 24 rooms · ASM-006 session 10–20 min · ASM-007 deterministic-tick rooms with authored deadlines + pause + instant free retry · ASM-008 fixed 250 ms tick grid simulation, rooms 1–3 screens · ASM-009 colour + shape/symbol/name coding, ≤ 4 concurrent packages · ASM-010 hybrid control (tap belts/mechanisms + Rollo repair/walkway) · ASM-011 single authored ending + epilogue · ASM-012 no voice-over, robot chirps + text · ASM-013 English-only launch · ASM-014 small team 12–16 weeks · ASM-015 hybrid 3D-on-2D stage · ASM-016 personality narrative only, no economy.
+
+### 17.3 Decisions (`registers/decision-log.md`, 16)
+DEC-001 Standard preset · DEC-002 output root `C:\Work\conveyor-jam\.docs\gameplan\` · DEC-003 repo created `WaterWheelSite/conveyor-jam` (no existing repo; `conveyor-chaos` is a different game) · DEC-004 title/slug · DEC-005 classification axes incl. simulation active · DEC-006 conveyor tick simulation model · DEC-007 deadline/fail model + margins · DEC-008 no score/stars/currency/undo; hints & assists · DEC-009 consent-gated 30-event analytics · DEC-010 art budgets (155 assets, 126 ANM, 61 SFX/77 files, 14 MUS, 7 HAP) · DEC-011 fonts Sora + Inter OFL · DEC-012 English only, no VO · DEC-013 Gate 2 reuse outcome · DEC-014 Gate 4 `HOLD` · DEC-015 Gate 6 `HOLD` · DEC-016 naming vs sibling `conveyor-chaos` + pre-submission search.
+
+### 17.4 Open questions (`registers/open-questions.md`, 12, all open)
+OQ-001 platform targets/orientation/min device · OQ-002 business model · OQ-003 preset confirmation · OQ-004 control model · OQ-005 Chapter 4 ending structure · OQ-006 content size/production constraints · OQ-007 art approach · OQ-008 target age band · OQ-009 launch languages/VO · OQ-010 timer/fail model · OQ-011 existing cast/story canon · **OQ-012 prototype test results (Gate 4 HOLD)**.
+
+### 17.5 Risks (`registers/risk-register.md`, 15, open with mitigations active)
+RSK-001 deadlines + simultaneous packages chaotic (Med/High) · RSK-002 timer vs calm/accessibility (Med/High) · RSK-003 multi-package readability (Med/High) · RSK-004 story interrupt / anonymous deliveries (Med/High) · RSK-005 special-package scope (High/Med) · RSK-006 tick simulation edge cases (Med/High) · RSK-007 conveyor/VFX perf (Med/Med) · RSK-008 accessibility timers/flashes/colours/alarms (High/High) · RSK-009 Central AI/reveal tone (Med/Med) · RSK-010 touch precision (Med/Med) · RSK-011 deadline tuning (Med/Med) · RSK-012 save/progress bugs (Low/High) · RSK-013 licence/IP (Low/High) · RSK-014 naming confusion with conveyor-chaos (Med/Low) · RSK-015 wrong platform/business assumption (Low/Med).
+
+### 17.6 Policy (`registers/policy-register.md`, 10)
+POL-001 GP policies · POL-002 GP target API · POL-003 Apple review guidelines · POL-004 IARC age rating · POL-005 GP data safety · POL-006 Apple app privacy details · POL-007 GP store listing · POL-008 Apple product page assets · POL-009 ESRB · POL-010 PEGI — all checked 2026-12-21, next review 2027-03-21 / submission day.
+
+### 17.7 Other registers
+Ethics audit: 34 rows `ETH-001`..`ETH-034`, all PASS (design), 0 open FIX. Analytics: 30 events `ANL-001`..`ANL-030`. Rewards: 20 `DM-001`..`DM-020`. IDs: `registers/id-registry.md` (all families and counts). Traceability: `registers/traceability.csv` (166 rows).
+
+---
+
+## 18. Traceability
+
+`registers/traceability.csv` — 166 rows linking requirement → design section → system → component → asset/data → test (`Standard`: core requirements + entity families): 27 requirement rows; 18 screens; 24 rooms; 20 reward rows; 30 analytics events; 10 policy rows; 4 story-chapter groups; 4 package-story groups; 9 animation groups; 6 SFX groups + MUS + HAP; 8 asset groups; 3 ethics groups; 1 tutorial-prompt group. All `Specified`; **status `Tested` is never claimed** — verification is `HOLD` until tests run on a build.
+
+---
+
+## 19. Deliverable manifest summary (owner: `deliverable-manifest.md`)
 
 | Status | Deliverables |
 |---|---|
-| Written (Gate 1) | DEL-001 `GAME-DESIGN.md`, DEL-002 `PROGRESS.md`, DEL-003 `profile.md`, DEL-004 `module-activation.md`, DEL-025 `registers/*` (except `traceability.csv`), DEL-026 `deliverable-manifest.md` |
-| Planned | DEL-005 `reuse-register.csv` (Gate 2); DEL-006..DEL-012, DEL-014, DEL-016, DEL-017, DEL-020..DEL-024, DEL-027 (Gate 3); `traceability.csv` (Gate 5) |
-| N/A — reason | DEL-013 `economy.md` (no currency/economy; personality is narrative only); DEL-015 `ai-procedural.md` (handcrafted rooms; Central AI authored as scripted schedules in simulation); DEL-018 `monetization.md` (premium one-off, ASM-003); DEL-019 `retention.md` (no daily loop) |
+| Written | DEL-001 `GAME-DESIGN.md` · DEL-002 `PROGRESS.md` · DEL-003 `profile.md` · DEL-004 `module-activation.md` · DEL-005 `reuse-register.csv` · DEL-006 `mechanics.md` · DEL-007 `reward-map.md` · DEL-008 `ethics-audit.md` · DEL-009 `test-notes.md` · DEL-010 `screens-and-ui.md` · DEL-011 `levels.md` · DEL-012 `narrative.md` · DEL-014 `simulation.md` · DEL-016 `art-assets.md` · DEL-017 `animation-audio.md` · DEL-020 `technical-plan.md` · DEL-021 `accessibility-localization.md` · DEL-022 `analytics-privacy.md` · DEL-023 `release-legal.md` · DEL-024 `asset-engine.md` · DEL-025 `registers/*` incl. `traceability.csv` · DEL-026 `deliverable-manifest.md` · DEL-027 `data/rooms/LVL-01-01.json`, `LVL-04-06.json` |
+| N/A — reason | DEL-013 `economy.md` (no currency/economy; personality is narrative only) · DEL-015 `ai-procedural.md` (handcrafted rooms; Central AI authored as scripted schedules in simulation) · DEL-018 `monetization.md` (premium one-off, ASM-003) · DEL-019 `retention.md` (no daily loop) |
+| Planned (verification, not files) | Prototype build + Round 1/2 playtests; release build; trademark search; legal sign-off; store submissions |
 
 ---
 
-## 10. Traceability
+## 20. Final self-check
 
-Not present yet — `registers/traceability.csv` is created in Gate 5 (Standard preset: core requirements) after all active modules are designed.
+### 20.1 Gate status
 
----
-
-## 11. Gate record and self-check (Gate 1)
-
-| Gate 1 pass criterion (`references/quality-gates-and-validation.md`) | Status | Evidence |
+| Gate | Status | Evidence |
 |---|---|---|
-| Game Profile complete enough to make decisions | PASS | Section 1 / `profile.md` |
-| Experience Hypothesis falsifiable | PASS | Section 1.6 — target player, promise, mechanic, observable outcomes with thresholds |
-| One thing that must be fun, largest design risk, largest technical risk, smallest prototype stated | PASS | Sections 1.7–1.8 |
-| Primary action, core rule, core loop clear; win/fail and stopping structure known | PASS | Section 1.3 |
-| Classification axes separate | PASS | Section 1.4, DEC-005 |
-| Preset chosen or defaulted as ASM; routing status + reason for every module; unknowns visible | PASS | ASM-001, OQ-003, Section 2 (23/23 modules), Sections 4 & 6 |
-| Output root recorded in `PROGRESS.md`; no save-location question asked (new game folder chosen because cwd holds another game's package) | PASS | DEC-002, `PROGRESS.md` |
-| No fabricated evidence; no claimed repo that does not exist | PASS | Repo check via GitHub API (72 repos) before creation (FACT-PROJECT) |
-| Registers initialised; IDs consistent across files | PASS | Sections 3–7; `registers/id-registry.md` |
+| 1 Understand | PASS | §2; `profile.md`; 23/23 modules routed (19 ACTIVE / 4 N/A) |
+| 2 Reuse audit | PASS | `reuse-register.csv` 19 rows; every decision one of REUSE/CONFIGURE/NEW with evidence; every NEW has reuse-failure rationale |
+| 3 Design | PASS (design) | All 19 active modules specified (incl. `simulation.md`); acceptance checklists in each section; ethics 0 open FIX; no decision violates ethics |
+| 4 Prototype | **HOLD — awaiting prototype test results** | No build/test; OQ-012; protocol and thresholds ready in `test-notes.md` §5 |
+| 5 Production plan & traceability | PASS (design) | Vertical-slice/production plan in `release-legal.md` §2 / `technical-plan.md` §7 / `test-notes.md`; `traceability.csv` 166 rows; all IDs resolve (id-registry) |
+| 6 Release | **HOLD — verification pending** | `test-notes.md` §6: tests, playtests, policy re-verify, trademark, legal sign-off pending |
 
-**Checkpoint 1 — awaiting user `"continue"` to start Gate 2 (reuse audit) and continue into Gate 3 (including the new `simulation.md` systemic model).**
+### 20.2 "Done when" checklist (SKILL)
+
+- [x] Output root defaulted to the new repo's `.docs/gameplan/` (`C:\Work\conveyor-jam\.docs\gameplan\`) and recorded in `PROGRESS.md`.
+- [x] Gates processed in at most three checkpoints (Profile → Design → result/handoff) with honest `HOLD` outcomes and verification lists.
+- [x] Checkpoint 1 and Checkpoint 2 reached; final handoff summary included in Checkpoint 3 report; nothing fabricated as PASS.
+- [x] Every Deliverable Manifest item is `Written` or `N/A — reason`.
+- [x] Every linked skill file exists; every active module has its file; rules/numbers stated once and referenced elsewhere.
+- [x] All registers are current; traceability meets Standard level; Ethics Audit has no open FIX (design-stage PASS; build re-audit pending).
+- [x] `GAME-DESIGN.md` is the complete current master document; `asset-engine.md` exists with coverage audit `PASS — zero missing prompts`.
+- [x] Final handoff lists open `ASM`, `POL`, `OQ`, `DEC`, `RSK` counts with owners and next actions.
+
+### 20.3 Open items summary
+
+- **ASM 16 open** (owner: user confirmation where OQ exists; others validated in Gate 4 playtest). **OQ 12 open** (owner: user for OQ-001..011; user/team for OQ-012). **POL 10 checked** (re-verify on submission day; owner producer/legal reviewer). **DEC 16 recorded** (owners as logged). **RSK 15 open with mitigations active** (owners as logged; design controls in place, measured validation in prototype/beta).
+- **Next actions:** (1) user answers/accepts OQ-001..OQ-004 and OQ-010 before build; (2) build the 2-day greybox prototype and run Round 1 (5 players) → Gate 4 outcome; (3) implement M2 vertical slice; (4) content production with room validation; (5) build QA suite, Round 2, ethics re-audit on build, policy re-verify, trademark search, legal sign-off; (6) store assets/screenshots and submission.
+
+**Checkpoint 2 (Design complete) and Checkpoint 3 assessment (result/handoff) delivered. No further "continue" is required unless the user asks for changes.**

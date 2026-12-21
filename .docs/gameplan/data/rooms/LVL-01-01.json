@@ -1,0 +1,62 @@
+{
+  "schema_version": "room-schema/1",
+  "id": "LVL-01-01",
+  "chapter": "CH-01",
+  "title_key": "room.LVL-01-01.title",
+  "tier": "Tutorial",
+  "type": "Tutorial",
+  "grid": {
+    "cols": 16,
+    "rows": 11,
+    "cells": [
+      "################",
+      "################",
+      "##............##",
+      "##B>>>>>>>>>>D##",
+      "##............##",
+      "##B>>>>>>>>>>D##",
+      "##............##",
+      "##............##",
+      "################",
+      "#@=============#",
+      "################"
+    ]
+  },
+  "objects": {
+    "belts": [
+      {"cell": [2, 3], "dir": "W"},
+      {"cell": [2, 5], "dir": "W"}
+    ],
+    "fixed_belts": [
+      {"cell": [3, 3], "dir": "E"}, {"cell": [4, 3], "dir": "E"}, {"cell": [5, 3], "dir": "E"}, {"cell": [6, 3], "dir": "E"},
+      {"cell": [7, 3], "dir": "E"}, {"cell": [8, 3], "dir": "E"}, {"cell": [9, 3], "dir": "E"}, {"cell": [10, 3], "dir": "E"},
+      {"cell": [11, 3], "dir": "E"}, {"cell": [12, 3], "dir": "E"},
+      {"cell": [3, 5], "dir": "E"}, {"cell": [4, 5], "dir": "E"}, {"cell": [5, 5], "dir": "E"}, {"cell": [6, 5], "dir": "E"},
+      {"cell": [7, 5], "dir": "E"}, {"cell": [8, 5], "dir": "E"}, {"cell": [9, 5], "dir": "E"}, {"cell": [10, 5], "dir": "E"},
+      {"cell": [11, 5], "dir": "E"}, {"cell": [12, 5], "dir": "E"}
+    ],
+    "destinations": [
+      {"id": "D1", "cell": [13, 3], "tag": "▲", "label_key": "dest.clocktower"},
+      {"id": "D2", "cell": [13, 5], "tag": "●", "label_key": "dest.bakery"}
+    ]
+  },
+  "packages": [
+    {"id": "PKG-001", "tag": "●", "spawn_cell": [2, 5], "spawn_tick": 0, "kind": "standard", "story_beat": "STB-003", "name_key": "pkg.001.title"},
+    {"id": "PKG-002", "tag": "▲", "spawn_cell": [2, 3], "spawn_tick": 0, "kind": "standard", "name_key": "pkg.002.title"}
+  ],
+  "deadlines": [],
+  "ai_events": [],
+  "rollo_start": [1, 9],
+  "goal": {"deliver_all": true},
+  "solution": [
+    {"at_tick": 0, "action": {"type": "toggle", "cell": [2, 3]}},
+    {"at_tick": 0, "action": {"type": "toggle", "cell": [2, 5]}}
+  ],
+  "hint_steps": {"2,3": "hint.LVL-01-01.belt1", "2,5": "hint.LVL-01-01.belt2"},
+  "teaching": {"idea": "Flip belts; match package tags to chutes", "prompt_keys": ["tut.01-01.1", "tut.01-01.2"]},
+  "story": {"beat_ids": ["STB-002", "STB-003"], "package_ids": ["PKG-001", "PKG-002"]},
+  "music": {"base": "MUS-003", "melody": "MUS-004"},
+  "expected_time_s": 45,
+  "accessibility": {"colour_blind_backup": "shape+name", "sound_off": "full visual cues", "reduced_motion": "supported"},
+  "limits": {"max_ticks": 80}
+}

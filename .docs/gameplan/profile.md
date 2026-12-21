@@ -9,7 +9,7 @@ Profile version: 1.0 (Gate 1) · Date: 2026-12-21
 - Source material / reference: User brief "Conveyor Jam — The Last Delivery" (FACT-USER, 2026-12-21). No other source material supplied.
 - Repository: `WaterWheelSite/conveyor-jam` (private, created 2026-12-21; DEC-003). No pre-existing repo for this game existed in the organisation: 72 org repos checked; the only similarly named repo, `conveyor-chaos`, is a different game (platformer/timing factory-car title), so a new repo was created (FACT-PROJECT).
 - Profile version: 1.0
-- Status: profile (Gate 1)
+- Status: in design (Gate 1 profile complete; Gate 3 design complete 2026-12-21; prototype build pending — OQ-012)
 
 ## Experience
 

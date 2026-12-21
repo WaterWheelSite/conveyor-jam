@@ -1,0 +1,99 @@
+{
+  "schema_version": "room-schema/1",
+  "id": "LVL-04-06",
+  "chapter": "CH-04",
+  "title_key": "room.LVL-04-06.title",
+  "tier": "Expert",
+  "type": "Finale",
+  "grid": {
+    "cols": 28,
+    "rows": 11,
+    "cells": [
+      "############################",
+      "##........................##",
+      "##........................##",
+      "##BB>>>>>J>>>>X>>>>>>>D...##",
+      "##.......L................##",
+      "##.......L................##",
+      "##.......L................##",
+      "##.......L.>>D............##",
+      "##B>>>>>>>>S>D............##",
+      "#@=========================#",
+      "############################"
+    ]
+  },
+  "objects": {
+    "belts": [
+      {"cell": [2, 3], "dir": "W"},
+      {"cell": [3, 3], "dir": "W"},
+      {"cell": [2, 8], "dir": "W"}
+    ],
+    "fixed_belts": [
+      {"cell": [4, 3], "dir": "E"}, {"cell": [5, 3], "dir": "E"}, {"cell": [6, 3], "dir": "E"}, {"cell": [7, 3], "dir": "E"}, {"cell": [8, 3], "dir": "E"},
+      {"cell": [10, 3], "dir": "E"}, {"cell": [11, 3], "dir": "E"}, {"cell": [12, 3], "dir": "E"}, {"cell": [13, 3], "dir": "E"},
+      {"cell": [15, 3], "dir": "E", "power_group": "core"},
+      {"cell": [16, 3], "dir": "E", "power_group": "core"},
+      {"cell": [17, 3], "dir": "E"}, {"cell": [18, 3], "dir": "E"}, {"cell": [19, 3], "dir": "E"}, {"cell": [20, 3], "dir": "E"}, {"cell": [21, 3], "dir": "E"},
+      {"cell": [11, 7], "dir": "E"}, {"cell": [12, 7], "dir": "E"},
+      {"cell": [3, 8], "dir": "E"}, {"cell": [4, 8], "dir": "E"}, {"cell": [5, 8], "dir": "E"}, {"cell": [6, 8], "dir": "E"},
+      {"cell": [7, 8], "dir": "E"}, {"cell": [8, 8], "dir": "E"}, {"cell": [9, 8], "dir": "E"}, {"cell": [10, 8], "dir": "E"},
+      {"cell": [12, 8], "dir": "E"}
+    ],
+    "diverters": [
+      {"cell": [9, 3], "state": "STRAIGHT"}
+    ],
+    "shafts": [
+      {"id": "S1", "cells": [[9, 4], [9, 5], [9, 6], [9, 7]], "dir": "U"}
+    ],
+    "tag_sorters": [
+      {"cell": [11, 8], "allowed_tags": ["▲", "⚡"], "selected_tag": "⚡", "divert_dir": "N"}
+    ],
+    "destinations": [
+      {"id": "D1", "cell": [22, 3], "tag": "◆", "label_key": "dest.memory_terminal"},
+      {"id": "D2", "cell": [13, 7], "tag": "▲", "label_key": "dest.core_pin"},
+      {"id": "D3", "cell": [13, 8], "tag": "⚡", "label_key": "dest.heart_cell"}
+    ],
+    "barriers": [
+      {"id": "X1", "cell": [14, 3], "open": false}
+    ],
+    "switches": [],
+    "power_groups": [
+      {"id": "core", "initial": "off"}
+    ],
+    "jams": []
+  },
+  "packages": [
+    {"id": "PKG-044", "tag": "◆", "spawn_cell": [2, 3], "spawn_tick": 0, "kind": "locked_memory", "story_beat": "STB-033", "deadline_id": "DL-03", "special": [{"type": "memory", "vfx": "core"}], "name_key": "pkg.044.title"},
+    {"id": "PKG-045", "tag": "▲", "spawn_cell": [2, 8], "spawn_tick": 0, "kind": "standard", "name_key": "pkg.045.title"},
+    {"id": "PKG-046", "tag": "⚡", "spawn_cell": [3, 3], "spawn_tick": 0, "kind": "special", "special": [{"type": "open_barrier", "cells": [[14, 3]]}, {"type": "power_group", "group": "core"}], "name_key": "pkg.046.title"}
+  ],
+  "deadlines": [
+    {"id": "DL-03", "package_id": "PKG-044", "tick_limit": 30, "label_key": "deadline.core_cooling"}
+  ],
+  "ai_events": [],
+  "rollo_start": [1, 9],
+  "goal": {"deliver_all": true},
+  "solution": [
+    {"at_tick": 0, "action": {"type": "toggle", "cell": [2, 3]}},
+    {"at_tick": 0, "action": {"type": "toggle", "cell": [3, 3]}},
+    {"at_tick": 0, "action": {"type": "toggle", "cell": [2, 8]}},
+    {"at_tick": 0, "action": {"type": "cycle", "cell": [11, 8]}},
+    {"at_tick": 0, "action": {"type": "toggle", "cell": [9, 4]}},
+    {"at_tick": 0, "action": {"type": "toggle", "cell": [9, 3]}},
+    {"at_tick": 8, "action": {"type": "toggle", "cell": [9, 3]}}
+  ],
+  "hint_steps": {
+    "2,3": "hint.LVL-04-06.belt1",
+    "3,3": "hint.LVL-04-06.belt2",
+    "2,8": "hint.LVL-04-06.belt3",
+    "11,8": "hint.LVL-04-06.sorter",
+    "9,4": "hint.LVL-04-06.lift",
+    "9,3": "hint.LVL-04-06.diverter"
+  },
+  "teaching": {"idea": "Diverter timing + lift + sorter + power/barrier effects + deadline on the memory parcel", "prompt_keys": []},
+  "story": {"beat_ids": ["STB-033", "STB-034"], "package_ids": ["PKG-044", "PKG-045", "PKG-046"]},
+  "music": {"base": "MUS-009", "melody": "MUS-010"},
+  "expected_time_s": 240,
+  "accessibility": {"colour_blind_backup": "shape+name", "sound_off": "full visual cues", "reduced_motion": "supported"},
+  "limits": {"max_ticks": 80}
+}

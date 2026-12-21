@@ -38,3 +38,8 @@ Notes:
 - Multiplayer / networking / social: **not requested** in the brief; no network module exists in this skill and none is designed in this package.
 - `BLOCKED`: none at Gate 1. Open items that could change activation: OQ-002 (business model → Monetization and live ops / Retention), OQ-001 (platform → Technical architecture and UI budgets), OQ-010 (timer/fail model → Mechanics & Simulation).
 - Every `NOT APPLICABLE` reason above is copied into `deliverable-manifest.md` and `GAME-DESIGN.md`.
+
+## Gate 2–3 update (2026-12-21)
+
+- **Gate 2 reuse audit** (`reuse-register.csv`, 19 rows): no reusable runtime game components or asset library exist in the project or organisation (sibling game repos including `conveyor-chaos` and `laser-escape` are design-doc repos only) → all game systems/assets are `NEW` (`GAME-*` incl. `GAME-SIM-01`, `ASSETS-01`); `WaterWheelSite/unity-publishing-pipeline` is adopted later via `CONFIGURE` as build/release tooling (`ORG-PIPE-01`); `WaterWheelSite/game-dev-unity-skills` and sibling repos reused as reference only (`ORG-SKILLS-01`, `ORG-SIBLING-01`). No change to module activation.
+- **Gate 3 design complete** for all 19 active modules (Batches A–D, including `simulation.md`) plus mandatory `asset-engine.md`; the 4 NOT APPLICABLE modules remain N/A (no currency/economy, no adaptive AI/procedural generation, premium one-off, no daily loop). Open items that could change activation: `OQ-002` (business model → Monetization and live ops / Retention), `OQ-010` (timer/fail model → Mechanics & Simulation).
