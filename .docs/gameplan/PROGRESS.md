@@ -2,9 +2,9 @@
 
 - Game slug: `conveyor-jam`
 - Output root (absolute): `C:\Work\conveyor-jam\.docs\gameplan\`
-- Preset: **Standard** (ASM-001; confirm OQ-003)
+- Preset: **Standard** (ASM-001; confirmed by user 2026-12-21 — DEC-017)
 - Repository: `https://github.com/WaterWheelSite/conveyor-jam` (private) — local repo root `C:\Work\conveyor-jam`
-- Mode: checkpointed (Checkpoint 1 earlier; this turn ran Gate 2 → Gate 3 → Gate 5 + Gate 4/6 assessment after user "Continue")
+- Mode: checkpointed (Gate 2 → Gate 6 complete; user confirmed all assumed defaults — DEC-017)
 - Last updated: 2026-12-21
 
 ## Gate checklist
@@ -24,7 +24,7 @@
 
 ## Next action
 
-Package delivered through **Checkpoint 2 (Design complete)** with the Checkpoint 3 assessment (Gate 4 `HOLD`, Gate 6 `HOLD`). The user should review the package and the open questions (especially OQ-001 platform, OQ-002 business model, OQ-003 preset confirmation, OQ-004 controls, OQ-010 timer/fail model); the next concrete build action is the **2-day greybox prototype + 5-player Round 1 playtest** (OQ-012) to convert Gate 4 from `HOLD`.
+Design baseline is **signed off**: the user confirmed all assumed defaults on 2026-12-21 ("Keep defaults", DEC-017) — Standard preset, mobile landscape + desktop, premium one-off, hybrid controls, authored deadlines with pause/planning and instant free retry, binary ending, 24 rooms, fresh cast, English-only no-VO, 13+, hybrid art, narrative-only personality. OQ-001..OQ-011 are resolved; only **OQ-012** (prototype test results) remains open. Next concrete action: build the **2-day greybox prototype (P1 "First Breakdown" + story card) and run the Round 1 5-player playtest** per `test-notes.md` §5 to convert Gate 4 from `HOLD`; then M2 vertical slice.
 
 ## Module activation summary
 
@@ -37,10 +37,10 @@ Package delivered through **Checkpoint 2 (Design complete)** with the Checkpoint
 | Register | Count |
 |---|---|
 | REQ | 27 (all Confirmed at design; build verification `HOLD`) |
-| ASM | 16 open (`ASM-001`..`ASM-016`) |
-| OQ | 12 open (`OQ-001`..`OQ-012`) |
-| DEC | 16 recorded (`DEC-001`..`DEC-016`) |
-| RSK | 15 open with mitigations active (`RSK-001`..`RSK-015`) |
+| ASM | 16 total — all **Confirmed by user 2026-12-21** (DEC-017) |
+| OQ | 12 total — 11 resolved (`OQ-001`..`OQ-011`, DEC-017); **1 open** (`OQ-012` prototype test results) |
+| DEC | 17 recorded (`DEC-001`..`DEC-017`) |
+| RSK | 14 open with mitigations active; 1 closed (`RSK-015` closed by DEC-017) |
 | POL | 10 checked (`POL-001`..`POL-010`, next review 2027-03-21 / submission day) |
 | ETH | 34 rows, all PASS (design), 0 open FIX; build verification pending |
 | TC | 114 specified, 0 executed (no build yet) |

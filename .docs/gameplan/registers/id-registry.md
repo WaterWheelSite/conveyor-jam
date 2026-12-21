@@ -8,10 +8,10 @@ ID formats are owned by the module that defines the entity; no placeholder IDs (
 | Family | Format | Owning file | Status | Count |
 |---|---|---|---|---|
 | Requirements | `REQ-<NNN>` | `registers/requirements.md` | Specified | 27 (`REQ-001`..`REQ-027`; 025 initial + 026–027 added in Gate 3) |
-| Assumptions | `ASM-<NNN>` | `registers/assumptions.md` | Specified | 16 (`ASM-001`..`ASM-016`) |
-| Decisions | `DEC-<NNN>` | `registers/decision-log.md` | Specified | 16 (`DEC-001`..`DEC-016`) |
-| Open questions | `OQ-<NNN>` | `registers/open-questions.md` | Specified | 12 (`OQ-001`..`OQ-012`) |
-| Risks | `RSK-<NNN>` | `registers/risk-register.md` | Specified | 15 (`RSK-001`..`RSK-015`) |
+| Assumptions | `ASM-<NNN>` | `registers/assumptions.md` | Specified (all Confirmed by user 2026-12-21, DEC-017) | 16 (`ASM-001`..`ASM-016`) |
+| Decisions | `DEC-<NNN>` | `registers/decision-log.md` | Specified | 17 (`DEC-001`..`DEC-017`) |
+| Open questions | `OQ-<NNN>` | `registers/open-questions.md` | Specified | 12 (`OQ-001`..`OQ-011` resolved by DEC-017; `OQ-012` open) |
+| Risks | `RSK-<NNN>` | `registers/risk-register.md` | Specified | 15 (`RSK-001`..`RSK-015`; 14 open, `RSK-015` closed by DEC-017) |
 | Policy rows | `POL-<NNN>` | `registers/policy-register.md` | Specified | 10 (`POL-001`..`POL-010`) |
 | Deliverables | `DEL-<NNN>` | `deliverable-manifest.md` | Specified | 27 (`DEL-001`..`DEL-027`) |
 | Licences | `LIC-<NNN>` | `release-legal.md` §5.5 | Specified (verification dates pending where noted) | 14 (`LIC-001`..`LIC-014`) |

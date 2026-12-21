@@ -9,7 +9,7 @@ Profile version: 1.0 (Gate 1) · Date: 2026-12-21
 - Source material / reference: User brief "Conveyor Jam — The Last Delivery" (FACT-USER, 2026-12-21). No other source material supplied.
 - Repository: `WaterWheelSite/conveyor-jam` (private, created 2026-12-21; DEC-003). No pre-existing repo for this game existed in the organisation: 72 org repos checked; the only similarly named repo, `conveyor-chaos`, is a different game (platformer/timing factory-car title), so a new repo was created (FACT-PROJECT).
 - Profile version: 1.0
-- Status: in design (Gate 1 profile complete; Gate 3 design complete 2026-12-21; prototype build pending — OQ-012)
+- Status: design signed off (Gate 1 profile complete; Gate 3 design complete 2026-12-21; user confirmed defaults — DEC-017; prototype build pending — OQ-012)
 
 ## Experience
 
@@ -55,7 +55,7 @@ Profile version: 1.0 (Gate 1) · Date: 2026-12-21
 | Input | touch; mouse + keyboard | ASM-002 |
 | Business model | premium one-off purchase; no ads, no IAP, no live ops | ASM-003 (OQ-002) |
 | Production scale | small (small team, ~24 rooms) | ASM-005, ASM-014 |
-| Preset (Prototype / Standard / Full) | **Standard** | ASM-001 (OQ-003) |
+| Preset (Prototype / Standard / Full) | **Standard** | ASM-001; confirmed by user 2026-12-21 (DEC-017) |
 
 ## Audience and constraints
 - Intended audience / age band: 13+ teen and adult puzzle-adventure players; content family-safe, reading age 11+ (ASM-004; OQ-008). Not designed for young children in this package.

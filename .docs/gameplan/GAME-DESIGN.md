@@ -8,8 +8,8 @@
 | Slug | `conveyor-jam` |
 | Repository | `https://github.com/WaterWheelSite/conveyor-jam` (private, branch `main`) |
 | Output root | `C:\Work\conveyor-jam\.docs\gameplan\` |
-| Preset | **Standard** (ASM-001; default rule, unconfirmed — OQ-003) |
-| Package version | 1.0.0 (Gate 1 + Gate 2 + Gate 3 + Gate 5 complete; Gate 4/6 `HOLD` with honest evidence status) |
+| Preset | **Standard** (ASM-001; confirmed by user 2026-12-21 — DEC-017) |
+| Package version | 1.0.1 (Gate 1 + Gate 2 + Gate 3 + Gate 5 complete; design baseline signed off 2026-12-21 — user confirmed defaults, DEC-017; Gate 4/6 `HOLD` with honest evidence status) |
 | Date | 2026-12-21 |
 | Mode | Checkpointed — Checkpoint 1 (earlier turn), Checkpoint 2 reached this turn; Checkpoint 3 assessment included (`HOLD`) |
 | Source material | User brief "Conveyor Jam — The Last Delivery" (FACT-USER) |
@@ -314,16 +314,16 @@ Contrast 4.5:1 / 3:1; colour-blind simulation + "High-distinction colours" palet
 ### 17.1 Requirements (`registers/requirements.md`, 27)
 `REQ-001` deterministic tick simulation · `REQ-002` direction control (belts/diverters/lifts/turntables) · `REQ-003` jam & broken repair via Rollo · `REQ-004` deadlines/priority & gentle retry · `REQ-005` multi-package routing & misdelivery · `REQ-006` mechanical interaction (switches, elevators, rotating platforms, sorting machines) · `REQ-007` special packages trigger world interactions · `REQ-008` explicit win/fail, gentle free Retry · `REQ-009` 4 chapters sequential unlock · `REQ-010` every room story/package role · `REQ-011` Central AI reroute events + Ch4 reveal · `REQ-012` teach before test · `REQ-013` free truthful hints/assist · `REQ-014` Delivery Archive & Rollo's Notes · `REQ-015` story beats + ending · `REQ-016` colour never sole signal (tag shapes + ★) · `REQ-017` photosensitivity + reduced motion · `REQ-018` sound-off complete + captions · `REQ-019` pause/plan freeze timers; readable timers · `REQ-020` save/resume/corruption fallback · `REQ-021` performance budgets · `REQ-022` no ads/IAP/purchase prompts · `REQ-023` consent-gated PII-free analytics · `REQ-024` every room validated + solvable + samples match · `REQ-025` special/damaged deterministic & authored · `REQ-026` Priority ★ single-package rule · `REQ-027` bounded kind assist on retry. All P0 except REQ-011/013/014/027 (P1). All **Confirmed** at design.
 
-### 17.2 Assumptions (`registers/assumptions.md`, 16, all open)
+### 17.2 Assumptions (`registers/assumptions.md`, 16, all Confirmed by user 2026-12-21 — DEC-017)
 ASM-001 Standard preset · ASM-002 mobile landscape + desktop · ASM-003 premium one-off · ASM-004 audience 13+ · ASM-005 4×6 = 24 rooms · ASM-006 session 10–20 min · ASM-007 deterministic-tick rooms with authored deadlines + pause + instant free retry · ASM-008 fixed 250 ms tick grid simulation, rooms 1–3 screens · ASM-009 colour + shape/symbol/name coding, ≤ 4 concurrent packages · ASM-010 hybrid control (tap belts/mechanisms + Rollo repair/walkway) · ASM-011 single authored ending + epilogue · ASM-012 no voice-over, robot chirps + text · ASM-013 English-only launch · ASM-014 small team 12–16 weeks · ASM-015 hybrid 3D-on-2D stage · ASM-016 personality narrative only, no economy.
 
-### 17.3 Decisions (`registers/decision-log.md`, 16)
-DEC-001 Standard preset · DEC-002 output root `C:\Work\conveyor-jam\.docs\gameplan\` · DEC-003 repo created `WaterWheelSite/conveyor-jam` (no existing repo; `conveyor-chaos` is a different game) · DEC-004 title/slug · DEC-005 classification axes incl. simulation active · DEC-006 conveyor tick simulation model · DEC-007 deadline/fail model + margins · DEC-008 no score/stars/currency/undo; hints & assists · DEC-009 consent-gated 30-event analytics · DEC-010 art budgets (155 assets, 126 ANM, 61 SFX/77 files, 14 MUS, 7 HAP) · DEC-011 fonts Sora + Inter OFL · DEC-012 English only, no VO · DEC-013 Gate 2 reuse outcome · DEC-014 Gate 4 `HOLD` · DEC-015 Gate 6 `HOLD` · DEC-016 naming vs sibling `conveyor-chaos` + pre-submission search.
+### 17.3 Decisions (`registers/decision-log.md`, 17)
+DEC-001 Standard preset · DEC-002 output root `C:\Work\conveyor-jam\.docs\gameplan\` · DEC-003 repo created `WaterWheelSite/conveyor-jam` (no existing repo; `conveyor-chaos` is a different game) · DEC-004 title/slug · DEC-005 classification axes incl. simulation active · DEC-006 conveyor tick simulation model · DEC-007 deadline/fail model + margins · DEC-008 no score/stars/currency/undo; hints & assists · DEC-009 consent-gated 30-event analytics · DEC-010 art budgets (155 assets, 126 ANM, 61 SFX/77 files, 14 MUS, 7 HAP) · DEC-011 fonts Sora + Inter OFL · DEC-012 English only, no VO · DEC-013 Gate 2 reuse outcome · DEC-014 Gate 4 `HOLD` · DEC-015 Gate 6 `HOLD` · DEC-016 naming vs sibling `conveyor-chaos` + pre-submission search · DEC-017 user confirmed all assumed defaults ("Keep defaults"; resolves OQ-001..011, closes RSK-015).
 
-### 17.4 Open questions (`registers/open-questions.md`, 12, all open)
+### 17.4 Open questions (`registers/open-questions.md`, 12: `OQ-001`..`OQ-011` resolved by DEC-017; `OQ-012` open)
 OQ-001 platform targets/orientation/min device · OQ-002 business model · OQ-003 preset confirmation · OQ-004 control model · OQ-005 Chapter 4 ending structure · OQ-006 content size/production constraints · OQ-007 art approach · OQ-008 target age band · OQ-009 launch languages/VO · OQ-010 timer/fail model · OQ-011 existing cast/story canon · **OQ-012 prototype test results (Gate 4 HOLD)**.
 
-### 17.5 Risks (`registers/risk-register.md`, 15, open with mitigations active)
+### 17.5 Risks (`registers/risk-register.md`, 15: 14 open with mitigations active, `RSK-015` closed by DEC-017)
 RSK-001 deadlines + simultaneous packages chaotic (Med/High) · RSK-002 timer vs calm/accessibility (Med/High) · RSK-003 multi-package readability (Med/High) · RSK-004 story interrupt / anonymous deliveries (Med/High) · RSK-005 special-package scope (High/Med) · RSK-006 tick simulation edge cases (Med/High) · RSK-007 conveyor/VFX perf (Med/Med) · RSK-008 accessibility timers/flashes/colours/alarms (High/High) · RSK-009 Central AI/reveal tone (Med/Med) · RSK-010 touch precision (Med/Med) · RSK-011 deadline tuning (Med/Med) · RSK-012 save/progress bugs (Low/High) · RSK-013 licence/IP (Low/High) · RSK-014 naming confusion with conveyor-chaos (Med/Low) · RSK-015 wrong platform/business assumption (Low/Med).
 
 ### 17.6 Policy (`registers/policy-register.md`, 10)
@@ -376,7 +376,7 @@ Ethics audit: 34 rows `ETH-001`..`ETH-034`, all PASS (design), 0 open FIX. Analy
 
 ### 20.3 Open items summary
 
-- **ASM 16 open** (owner: user confirmation where OQ exists; others validated in Gate 4 playtest). **OQ 12 open** (owner: user for OQ-001..011; user/team for OQ-012). **POL 10 checked** (re-verify on submission day; owner producer/legal reviewer). **DEC 16 recorded** (owners as logged). **RSK 15 open with mitigations active** (owners as logged; design controls in place, measured validation in prototype/beta).
-- **Next actions:** (1) user answers/accepts OQ-001..OQ-004 and OQ-010 before build; (2) build the 2-day greybox prototype and run Round 1 (5 players) → Gate 4 outcome; (3) implement M2 vertical slice; (4) content production with room validation; (5) build QA suite, Round 2, ethics re-audit on build, policy re-verify, trademark search, legal sign-off; (6) store assets/screenshots and submission.
+- **ASM 16 confirmed by user 2026-12-21** (DEC-017; measured starting values still validated in Gate 4 playtest). **OQ: 11 resolved (OQ-001..011, DEC-017), 1 open (OQ-012 prototype test results; owner user/team)**. **POL 10 checked** (re-verify on submission day; owner producer/legal reviewer). **DEC 17 recorded** (owners as logged). **RSK: 14 open with mitigations active, 1 closed (RSK-015)**.
+- **Next actions:** (1) design baseline signed off (done — DEC-017); (2) build the 2-day greybox prototype and run Round 1 (5 players) → Gate 4 outcome (OQ-012); (3) implement M2 vertical slice; (4) content production with room validation; (5) build QA suite, Round 2, ethics re-audit on build, policy re-verify, trademark search, legal sign-off; (6) store assets/screenshots and submission.
 
 **Checkpoint 2 (Design complete) and Checkpoint 3 assessment (result/handoff) delivered. No further "continue" is required unless the user asks for changes.**
